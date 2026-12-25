@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FireLauncher: загрузки</title>
+<meta name="description" content="Сборки лаунчера Minecraft FireLauncher для Windows" />
+<link rel="icon" href="icon.png" />
+<style>
+@font-face { font-family: Unbounded; font-weight: 200 900; src: url(fonts/unbounded-cyrillic.woff2); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Unbounded; font-weight: 200 900; src: url(fonts/unbounded-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-cyrillic.woff2); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #131417; color: #f3f3f1; font: 500 16px/1.55 Manrope, sans-serif; }
+main, header { max-width: 860px; margin: auto; padding: 0 24px; }
+header { padding-top: 64px; padding-bottom: 40px; }
+h1 { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; font: 650 clamp(28px, 6vw, 44px)/1.15 Unbounded, sans-serif; }
+h1 img { width: 48px; }
+h2 { margin: 0; font: 650 22px/1.3 Unbounded, sans-serif; }
+p, li { color: #a2a6ae; }
+.release { margin-bottom: 20px; padding: 28px; border-radius: 12px; background: #1c1e22; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 0; font-size: 14px; color: #a2a6ae; }
+.tag { padding: 1px 9px; border-radius: 5px; background: #32363d; color: #f2c35b; font-weight: 650; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.links a { padding: 12px 18px; border-radius: 8px; background: #32363d; color: #f3f3f1; font-weight: 700; text-decoration: none; transition: background-color .15s; }
+.links a:hover { background: #41464f; }
+.links .main { background: #ff6a1a; color: #1d0b02; }
+.links .main:hover { background: #ff8038; }
+a:focus-visible { outline: 2px solid #ff6a1a; outline-offset: 3px; }
+footer { padding: 16px 0 56px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="icon.png" alt="" />FireLauncher</h1>
+  <p>Лаунчер Minecraft для Windows. Здесь остаются все опубликованные сборки.</p>
+</header>
+<main>
+  <article class="release" data-testid="release-0.2.0-beta.1">
+    <h2>Animation System</h2>
+    <div class="meta"><strong>0.2.0-beta.1</strong><span class="tag">Предварительная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
+    <ul>
+      <li>Анимации страниц, меню, кнопок, карточек, переключателей, окон и уведомлений</li>
+      <li>Режимы High, Low и Off в разделе «Настройки → Анимации»</li>
+      <li>Скорость от 0,5× до 2×, сохраняется после перезапуска</li>
+    </ul>
+    <div class="links">
+      <a class="main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.2.0-beta.1/FireLauncher-Setup-0.2.0-beta.1.exe" data-testid="exe-0.2.0-beta.1">Скачать EXE, 84 МБ</a>
+      <a href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.2.0-beta.1/FireLauncher-0.2.0-beta.1-source.zip" data-testid="zip-0.2.0-beta.1">Исходный код, ZIP</a>
+    </div>
+  </article>
+  <footer><p>Установщик без цифровой подписи, поэтому Windows может предупредить о неизвестном издателе.</p></footer>
+</main>
+</body>
+</html>

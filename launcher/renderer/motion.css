@@ -1,0 +1,71 @@
+:root { --k: 1; --ease: cubic-bezier(.2, .8, .2, 1); --shift: 6px; --enter: calc(.18s * var(--k)); --leave: calc(.12s * var(--k)); --color: calc(.14s * var(--k)); }
+:root[data-motion=high] { --shift: 16px; --enter: calc(.34s * var(--k)); --leave: calc(.2s * var(--k)); --color: calc(.18s * var(--k)); }
+
+.motion-title { margin-bottom: 14px; }
+.choice-3 { grid-template-columns: repeat(3, 1fr); }
+.label-row { display: flex; justify-content: space-between; }
+
+.nav { position: relative; }
+.nav-glider { position: absolute; inset: 0 0 auto; height: 42px; border-radius: var(--radius); background: var(--surface-2); transform: translateY(calc(var(--index, 0) * 45px)); transition: transform var(--enter) var(--ease); }
+.nav-item.active, .nav-item.active:hover { background: none; }
+.nav-item .icon { transition: color var(--color), transform var(--enter) var(--ease); }
+
+.segmented button, .subtabs button, .versions-groups button, .icon-picker button { transition: background-color var(--color), color var(--color), border-color var(--color); }
+.choice button, .shots button { transition: background-color var(--color), box-shadow var(--color); }
+.build-card { transition: background-color var(--color), box-shadow var(--color), transform var(--color) var(--ease); }
+
+@keyframes enter { from { opacity: 0; transform: translateY(var(--shift)); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes toast-in { from { opacity: 0; transform: translateX(calc(var(--shift) * 2)); } }
+@keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+
+.app, .login-screen { animation: fade var(--enter) ease-out; }
+.entering { animation: enter var(--enter) var(--ease) backwards; }
+.view-play.entering { animation-name: fade; }
+
+dialog { opacity: 0; transform: translateY(var(--shift)) scale(.98); pointer-events: none; transition: opacity var(--leave) ease-out, transform var(--leave) ease-out, overlay var(--leave) allow-discrete, display var(--leave) allow-discrete; }
+dialog::backdrop { opacity: 0; pointer-events: none; transition: opacity var(--leave) ease-out, overlay var(--leave) allow-discrete, display var(--leave) allow-discrete; }
+dialog[open] { opacity: 1; transform: none; pointer-events: auto; transition-duration: var(--enter); transition-timing-function: var(--ease); }
+dialog[open]::backdrop { opacity: 1; pointer-events: auto; transition-duration: var(--enter); }
+@starting-style {
+  dialog[open] { opacity: 0; transform: translateY(var(--shift)) scale(.98); }
+  dialog[open]::backdrop { opacity: 0; }
+}
+
+.toast { animation: toast-in var(--enter) var(--ease); transition: opacity var(--leave), transform var(--leave), display var(--leave) allow-discrete; }
+.toast.hidden { opacity: 0; transform: translateX(var(--shift)); }
+.toasts { pointer-events: none; }
+
+.dock { transition: opacity var(--enter) var(--ease), transform var(--enter) var(--ease), display var(--enter) allow-discrete; }
+.dock.hidden { opacity: 0; transform: translateY(var(--shift)); }
+.dock-log { transition: height var(--enter) var(--ease), padding var(--enter) var(--ease), opacity var(--enter), display var(--enter) allow-discrete; }
+.dock-log.hidden { height: 0; padding-block: 0; opacity: 0; }
+.dock-dot { transition: background-color var(--color); }
+.drop-hint { transition: opacity var(--leave), display var(--leave) allow-discrete; }
+.drop-hint.hidden { opacity: 0; }
+@starting-style {
+  .dock { opacity: 0; transform: translateY(var(--shift)); }
+  .dock-log { height: 0; padding-block: 0; opacity: 0; }
+  .drop-hint { opacity: 0; }
+}
+
+:root[data-motion=high] {
+  .btn, .play-btn { transition: background-color var(--color), box-shadow var(--color), transform var(--color) var(--ease); }
+  .btn:active:not(:disabled), .play-btn:active:not(:disabled) { transform: scale(.96); }
+  .btn-primary:hover:not(:disabled), .play-btn:hover:not(:disabled, .stop) { box-shadow: 0 6px 22px rgba(255, 106, 26, .32); }
+  .btn-glass { backdrop-filter: blur(10px); }
+  .nav-item:hover .icon { transform: scale(1.12); }
+  .build-card:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px transparent, 0 10px 26px rgba(0, 0, 0, .3); }
+  .build-card.active:hover { box-shadow: inset 0 0 0 1.5px var(--accent), 0 10px 26px rgba(0, 0, 0, .3); }
+  .shots img { transition: transform var(--enter) var(--ease); }
+  .shots button:hover img { transform: scale(1.06); }
+  .toggle::after { transition: transform var(--enter) cubic-bezier(.3, 1.5, .5, 1); }
+  dialog::backdrop { backdrop-filter: blur(6px); }
+  .dock.launching .dock-dot { animation: pulse calc(1.2s * var(--k)) ease-in-out infinite; }
+  .view.entering :is(.hero-body, .play-bottom, .build-card, .fc-modules section) { animation: enter var(--enter) var(--ease) backwards; }
+  .view.entering :is(.play-bottom, .build-card:nth-child(2), .fc-modules section:nth-child(2)) { animation-delay: calc(.05s * var(--k)); }
+  .view.entering :is(.build-card:nth-child(3), .fc-modules section:nth-child(3)) { animation-delay: calc(.1s * var(--k)); }
+  .view.entering .build-card:nth-child(n + 4) { animation-delay: calc(.15s * var(--k)); }
+}
+
+:root[data-motion=off] *, :root[data-motion=off] *::before, :root[data-motion=off] *::after, :root[data-motion=off] *::backdrop { animation: none !important; transition: none !important; }

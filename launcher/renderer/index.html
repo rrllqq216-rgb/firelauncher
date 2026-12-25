@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru" data-motion="off">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+<title>FireLauncher</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="motion.css" />
+</head>
+<body>
+
+<header class="titlebar">
+  <div class="brand"><span data-icon="flame"></span>FireLauncher</div>
+  <div class="window-controls">
+    <button data-window="minimize" aria-label="Свернуть" data-testid="window-minimize-button"><span data-icon="minus"></span></button>
+    <button data-window="maximize" aria-label="Развернуть" data-testid="window-maximize-button"><span data-icon="square"></span></button>
+    <button data-window="close" class="close" aria-label="Закрыть" data-testid="window-close-button"><span data-icon="x"></span></button>
+  </div>
+</header>
+
+<div id="login-screen" class="login-screen hidden" data-testid="login-screen">
+  <div class="login-form">
+    <h1>Вход в игру</h1>
+    <button class="btn btn-primary btn-lg" id="btn-login-ms" data-testid="login-microsoft-button"><span data-icon="microsoft"></span>Войти через Microsoft</button>
+    <div class="divider">или без аккаунта</div>
+    <form id="offline-form">
+      <label for="offline-username">Ник</label>
+      <input id="offline-username" data-testid="offline-username-input" type="text" placeholder="Steve" maxlength="16" autocomplete="off" spellcheck="false" />
+      <button class="btn btn-lg" type="submit" data-testid="login-offline-button">Играть офлайн</button>
+    </form>
+    <p class="hint">Офлайн работает в одиночной игре и на серверах без проверки лицензии.</p>
+    <p id="login-error" class="error-text" role="alert" data-testid="login-error"></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden" data-testid="app-shell">
+  <aside class="sidebar">
+    <nav class="nav">
+      <span class="nav-glider" id="nav-glider"></span>
+      <button class="nav-item" data-view="play" data-testid="nav-tab-play"><span data-icon="play"></span>Играть</button>
+      <button class="nav-item" data-view="builds" data-testid="nav-tab-builds"><span data-icon="boxes"></span>Сборки<em id="nav-builds-count"></em></button>
+      <button class="nav-item" data-view="versions" data-testid="nav-tab-versions"><span data-icon="layers"></span>Версии</button>
+      <button class="nav-item" data-view="fireclient" data-testid="nav-tab-fireclient"><span data-icon="flame"></span>FireClient</button>
+      <button class="nav-item" data-view="console" data-testid="nav-tab-console"><span data-icon="terminal"></span>Консоль</button>
+      <button class="nav-item" data-view="settings" data-testid="nav-tab-settings"><span data-icon="sliders"></span>Настройки</button>
+    </nav>
+    <button class="account-card" id="account-card" data-testid="active-account-card">
+      <span class="avatar" id="account-avatar"></span>
+      <span class="account-info">
+        <strong id="account-name" data-testid="active-account-name"></strong>
+        <small id="account-type"></small>
+      </span>
+      <span data-icon="chevron"></span>
+    </button>
+  </aside>
+
+  <main class="main">
+    <section id="view-play" class="view view-play" data-testid="view-play">
+      <div class="hero">
+        <div class="hero-body">
+          <div class="hero-meta" id="hero-meta" data-testid="play-build-meta"></div>
+          <h1 id="hero-name" data-testid="play-build-name"></h1>
+          <div class="hero-actions">
+            <button class="play-btn" id="btn-play" data-testid="play-button"></button>
+            <button class="btn btn-glass" id="btn-change-build" data-testid="play-change-build-button"><span data-icon="boxes"></span>Сменить сборку</button>
+            <button class="btn btn-glass btn-icon" id="btn-edit-active" aria-label="Настроить сборку" title="Настроить сборку" data-testid="play-edit-build-button"><span data-icon="sliders"></span></button>
+            <button class="btn btn-glass btn-icon" id="btn-background" aria-label="Фон сборки" title="Фон сборки" data-testid="play-background-button"><span data-icon="image"></span></button>
+          </div>
+          <p id="launch-error" class="error-text" role="alert" data-testid="launch-error"></p>
+        </div>
+      </div>
+      <div class="play-bottom">
+        <div class="recent">
+          <h2>Последние сборки</h2>
+          <div id="recent-list" class="recent-list" data-testid="recent-builds"></div>
+        </div>
+        <div class="session">
+          <h2>Параметры запуска</h2>
+          <dl id="session-facts" data-testid="launch-facts"></dl>
+          <div class="switch-row" id="play-fireclient-row">
+            <div><strong>FireClient</strong><small id="play-fireclient-note"></small></div>
+            <button class="toggle" role="switch" id="toggle-fireclient" aria-label="FireClient" data-testid="fireclient-toggle"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-builds" class="view hidden" data-testid="view-builds">
+      <div class="view-head">
+        <h1>Сборки</h1>
+        <label class="search"><span data-icon="search"></span><input id="builds-search" type="text" placeholder="Найти сборку" data-testid="builds-search-input" /></label>
+        <button class="btn" id="btn-import" data-testid="builds-import-button"><span data-icon="download"></span>Импорт</button>
+        <button class="btn btn-primary" id="btn-create-build" data-testid="builds-create-button"><span data-icon="plus"></span>Создать сборку</button>
+      </div>
+      <div id="builds-grid" class="builds-grid" data-testid="builds-grid"></div>
+    </section>
+
+    <section id="view-versions" class="view hidden" data-testid="view-versions">
+      <div class="view-head">
+        <h1>Версии</h1>
+        <label class="search"><span data-icon="search"></span><input id="versions-search" type="text" placeholder="Например, 1.16.5" data-testid="versions-search-input" /></label>
+        <div class="segmented" id="versions-filter">
+          <button data-filter="all" class="active" data-testid="versions-filter-all">Все</button>
+          <button data-filter="fabric" data-testid="versions-filter-fabric">Fabric</button>
+          <button data-filter="installed" data-testid="versions-filter-installed">Скачанные</button>
+        </div>
+      </div>
+      <div class="versions-layout">
+        <div id="versions-groups" class="versions-groups" data-testid="versions-groups"></div>
+        <div id="versions-list" class="versions-list" data-testid="versions-list"></div>
+      </div>
+    </section>
+
+    <section id="view-fireclient" class="view hidden" data-testid="view-fireclient">
+      <div class="view-head"><h1>FireClient</h1><span class="tag">0.1.0</span></div>
+      <div class="fc-status">
+        <div>
+          <strong id="fc-status-title" data-testid="fireclient-status"></strong>
+          <p id="fc-status-text"></p>
+        </div>
+        <button class="btn btn-primary" id="fc-action" data-testid="fireclient-action-button"></button>
+      </div>
+      <p class="fc-keys"><kbd>Правый Shift</kbd> открывает меню мода в игре, там включаются и настраиваются функции. <kbd>C</kbd> приближает камеру.</p>
+      <div id="fc-modules" class="fc-modules" data-testid="fireclient-modules"></div>
+    </section>
+
+    <section id="view-console" class="view view-console hidden" data-testid="view-console">
+      <div class="view-head">
+        <h1>Консоль</h1>
+        <div class="segmented" id="console-filter">
+          <button data-level="all" class="active" data-testid="console-filter-all">Всё</button>
+          <button data-level="warn" data-testid="console-filter-warn">Предупреждения</button>
+          <button data-level="err" data-testid="console-filter-error">Ошибки</button>
+        </div>
+        <button class="btn" id="btn-console-copy" data-testid="console-copy-button"><span data-icon="copy"></span>Копировать</button>
+        <button class="btn" id="btn-console-clear" data-testid="console-clear-button">Очистить</button>
+      </div>
+      <div class="console-output" id="console-output" data-testid="console-output"></div>
+    </section>
+
+    <section id="view-settings" class="view hidden" data-testid="view-settings">
+      <div class="view-head"><h1>Настройки</h1></div>
+      <div class="subtabs" id="settings-tabs">
+        <button data-tab="accounts" class="active" data-testid="settings-tab-accounts">Аккаунты</button>
+        <button data-tab="memory" data-testid="settings-tab-memory">Память</button>
+        <button data-tab="launch" data-testid="settings-tab-launch">Запуск</button>
+        <button data-tab="files" data-testid="settings-tab-files">Файлы</button>
+        <button data-tab="motion" data-testid="settings-tab-motion">Анимации</button>
+      </div>
+
+      <div class="settings-pane" data-pane="accounts">
+        <div id="accounts-list" class="accounts-list" data-testid="accounts-list"></div>
+        <div class="row-actions">
+          <button class="btn" id="settings-add-ms" data-testid="settings-add-microsoft"><span data-icon="microsoft"></span>Добавить Microsoft</button>
+          <button class="btn" id="settings-add-offline" data-testid="settings-add-offline"><span data-icon="plus"></span>Добавить офлайн</button>
+        </div>
+        <div class="setting">
+          <label for="input-azure-client">Azure Client ID для входа через Microsoft</label>
+          <div class="inline-form">
+            <input id="input-azure-client" data-testid="azure-client-id-input" type="text" placeholder="00000000-0000-0000-0000-000000000000" />
+            <button class="btn" id="btn-save-azure" data-testid="save-azure-client-id">Сохранить</button>
+          </div>
+          <p class="hint">Создайте приложение на <a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank" data-testid="azure-portal-link">portal.azure.com</a>. Подробные шаги есть в README.</p>
+        </div>
+      </div>
+
+      <div class="settings-pane hidden" data-pane="memory">
+        <div class="choice" role="radiogroup" aria-label="Режим памяти">
+          <button data-ram-mode="auto" data-testid="ram-mode-auto"><strong>Рекомендуемая</strong><span id="ram-recommended" data-testid="ram-recommended-value"></span><small id="ram-reason"></small></button>
+          <button data-ram-mode="custom" data-testid="ram-mode-custom"><strong>Своя</strong><span id="ram-custom-value" data-testid="ram-custom-value"></span><small>Одинаковая для всех сборок</small></button>
+        </div>
+        <div id="ram-custom" class="setting">
+          <label for="ram-max">Максимум <output id="ram-max-out"></output></label>
+          <input type="range" id="ram-max" min="1024" step="512" data-testid="ram-max-slider" />
+          <label for="ram-min">Минимум <output id="ram-min-out"></output></label>
+          <input type="range" id="ram-min" min="512" step="512" data-testid="ram-min-slider" />
+        </div>
+        <p class="hint" id="ram-total"></p>
+      </div>
+
+      <div class="settings-pane hidden" data-pane="launch">
+        <div class="switch-row">
+          <div><strong>Ускоренный запуск</strong><small>Не перепроверять уже скачанные файлы. Выключите, если игра повреждена и не стартует.</small></div>
+          <button class="toggle" role="switch" id="toggle-fast-launch" aria-label="Ускоренный запуск" data-testid="fast-launch-toggle"></button>
+        </div>
+        <div class="setting">
+          <label for="launch-args">Параметры запуска Java</label>
+          <textarea id="launch-args" data-testid="launch-args-input" rows="4" spellcheck="false" placeholder="-XX:+UseG1GC"></textarea>
+          <button class="btn" id="btn-save-launch" data-testid="save-launch-settings">Сохранить</button>
+        </div>
+        <div class="setting"><label>Java</label><p id="java-info" class="path" data-testid="java-info"></p><p class="hint">Нужная версия скачивается сама при первом запуске сборки.</p></div>
+      </div>
+
+      <div class="settings-pane hidden" data-pane="motion" data-testid="motion-settings">
+        <h2 class="motion-title">Animation System</h2>
+        <div class="choice choice-3" role="radiogroup" aria-label="Режим анимаций">
+          <button role="radio" data-motion-mode="high" data-testid="motion-mode-high"><span>High</span><small>Полные переходы и дополнительные эффекты</small></button>
+          <button role="radio" data-motion-mode="low" data-testid="motion-mode-low"><span>Low</span><small>Плавно и легко, для слабых компьютеров</small></button>
+          <button role="radio" data-motion-mode="off" data-testid="motion-mode-off"><span>Off</span><small>Всё происходит мгновенно</small></button>
+        </div>
+        <div class="setting">
+          <label class="label-row" for="motion-speed">Скорость анимаций <output id="motion-speed-out" data-testid="motion-speed-value"></output></label>
+          <input type="range" id="motion-speed" min="0.5" max="2" step="0.1" data-testid="motion-speed-slider" />
+          <p class="hint" id="motion-hint" data-testid="motion-hint"></p>
+        </div>
+      </div>
+
+      <div class="settings-pane hidden" data-pane="files">
+        <div class="setting">
+          <label>Папка игры</label>
+          <div class="inline-form">
+            <p id="gamedir-path" class="path" data-testid="game-dir-path"></p>
+            <button class="btn" id="btn-open-gamedir" data-testid="open-game-dir-button"><span data-icon="folder"></span>Открыть</button>
+          </div>
+          <p class="hint">Миры, моды и настройки каждой новой сборки лежат отдельно, в папке instances. Файлы самой игры общие.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="dock" class="dock hidden" data-testid="launch-dock">
+      <div class="dock-log hidden" id="dock-log" data-testid="mini-console"></div>
+      <div class="dock-bar">
+        <span class="dock-dot"></span>
+        <div class="dock-text"><strong id="dock-stage" data-testid="launch-stage"></strong><small id="dock-line"></small></div>
+        <span id="dock-percent" data-testid="launch-percent"></span>
+        <button class="btn btn-small" id="btn-dock-toggle" data-testid="mini-console-toggle"><span data-icon="terminal"></span><span id="dock-toggle-label">Подробнее</span></button>
+        <button class="btn btn-small btn-icon" id="btn-dock-close" aria-label="Скрыть" data-testid="launch-dock-close"><span data-icon="x"></span></button>
+      </div>
+      <div class="dock-progress" data-testid="launch-progress"><i id="dock-fill"></i></div>
+    </div>
+  </main>
+</div>
+
+<dialog id="dialog" data-testid="dialog"></dialog>
+<div id="drop-hint" class="drop-hint hidden" data-testid="drop-hint">Отпустите файл, чтобы импортировать сборку</div>
+<div id="toasts" class="toasts" role="status" data-testid="toasts"></div>
+
+<script src="ui.js"></script>
+<script src="motion.js"></script>
+<script src="console.js"></script>
+<script src="builds.js"></script>
+<script src="play.js"></script>
+<script src="background.js"></script>
+<script src="packs.js"></script>
+<script src="versions.js"></script>
+<script src="fireclient.js"></script>
+<script src="settings.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

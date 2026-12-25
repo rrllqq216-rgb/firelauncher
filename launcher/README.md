@@ -1,0 +1,57 @@
+# FireLauncher
+
+Лаунчер Minecraft на Electron: вход через Microsoft или в автономном режиме, запуск любой релизной версии Vanilla или Fabric, встроенная консоль, настройки памяти и параметров запуска, переключатель мода FireClient (только для 1.21.11 Fabric).
+
+## Запуск в режиме разработки
+
+Требуется Node.js 20+.
+
+```bash
+npm install
+npm start
+```
+
+## Сборка установщика (Windows/macOS/Linux)
+
+```bash
+npm run dist
+```
+
+Готовый установщик появится в папке `dist/`. Только для Windows: `npm run dist:win`.
+
+Установщик без цифровой подписи, поэтому SmartScreen при первом запуске может показать предупреждение.
+
+## Вход через Microsoft
+
+Эта функция требует собственное приложение в Azure (это бесплатно, Client ID не является секретом):
+
+1. Откройте portal.azure.com → **Microsoft Entra ID → App registrations → New registration**.
+2. Supported account types: **Personal Microsoft accounts only**.
+3. Redirect URI оставьте пустым.
+4. В **Authentication → Advanced settings** включите **Allow public client flows**.
+5. Скопируйте **Application (client) ID** и вставьте в Настройки лаунчера → «Вход через Microsoft».
+6. Новые приложения проходят ручную проверку Mojang для доступа к Minecraft API: https://aka.ms/mce-reviewappid — до одобрения вход будет завершаться ошибкой на последнем шаге (это ограничение Microsoft/Mojang, не баг лаунчера).
+
+До получения своего Client ID полностью рабочим остаётся **автономный режим** (оффлайн), в том числе для серверов с `online-mode=false`.
+
+## Структура
+
+- `main.js` / `preload.js`: процесс Electron и IPC-мост
+- `src/instances.js`: сборки. Основная лежит в корне папки игры, остальные в `instances/<id>` со своими мирами и модами
+- `src/launcher-core.js`: проверка Java, профиль Fabric, запуск игры
+- `src/versions.js`: версии Mojang и Fabric
+- `src/fireclient-manager.js`: установка и удаление FireClient и Fabric API
+- `src/auth.js`, `src/java.js`, `src/store.js`: вход, Java и память, настройки
+- `renderer/motion.css`, `renderer/motion.js`: анимации (режимы High, Low, Off и скорость от 0,5× до 2×)
+- `renderer/`: интерфейс, по файлу на вкладку (`play`, `builds`, `versions`, `fireclient`, `console`, `settings`), общие функции в `ui.js`
+- `resources/fireclient-0.1.0.jar`: мод FireClient
+
+- `src/packs.js`, `src/backgrounds.js`: файлы сборок `.firepack` и фоны
+
+## Java
+
+Нужная Java (Eclipse Temurin 8, 17, 21 или 25) скачивается при первом запуске версии в папку `java` внутри папки игры. Если на компьютере уже есть 64-битная Java той же версии, используется она.
+
+## Файл сборки .firepack
+
+Это ZIP с `firepack.json` (версия игры, загрузчик, ссылки на Modrinth и контрольные суммы), папкой `files/` с настройками и модами, которых нет на Modrinth, и фоном. Миры не входят. Импорт: кнопка на вкладке «Сборки», перетаскивание в окно или двойной клик по файлу, если лаунчер установлен через установщик.

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "fireclient",
+  "version": "${version}",
+  "name": "FireClient",
+  "description": "Клиент FireLauncher: HUD, зум, fullbright, плащ и оптимизация. Меню — Right Shift.",
+  "authors": ["FireLauncher"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/fireclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.firelauncher.fireclient.FireClient"]
+  },
+  "mixins": ["fireclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

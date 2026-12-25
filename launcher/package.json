@@ -1,0 +1,65 @@
+{
+  "name": "firelauncher",
+  "version": "0.2.0-beta.1",
+  "description": "FireLauncher — лаунчер Minecraft с поддержкой FireClient",
+  "main": "main.js",
+  "author": "FireLauncher",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "start:headless": "ELECTRON_DISABLE_SANDBOX=1 electron . --no-sandbox",
+    "dist": "electron-builder",
+    "dist:win": "node scripts/build-win.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "minecraft-launcher-core": "^3.17.3",
+    "prismarine-auth": "^3.1.1"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "resedit": "1.7.2"
+  },
+  "build": {
+    "appId": "ru.firelauncher.app",
+    "productName": "FireLauncher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "resources/**/*"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "firepack",
+        "name": "Сборка FireLauncher"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "npmRebuild": false,
+    "afterPack": "scripts/after-pack.js",
+    "directories": {
+      "buildResources": "resources"
+    },
+    "nsis": {
+      "artifactName": "FireLauncher-Setup-${version}.${ext}",
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "language": "1049",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
