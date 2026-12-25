@@ -31,12 +31,12 @@
 
 <section class="hero wrap" data-testid="hero-section">
   <div class="hero-text">
-    <p class="badge" data-testid="hero-badge">0.3.0-beta.1, предварительная · Windows 64-bit</p>
+    <p class="badge" data-testid="hero-badge">0.4.0, стабильная · Windows 64-bit</p>
     <h1 data-testid="hero-title">Minecraft <em>зажигается</em> в один клик</h1>
     <p class="lead" data-testid="hero-lead">FireLauncher запускает релизные версии Vanilla и Fabric, ставит моды с Modrinth, сам скачивает нужную Java и держит миры каждой сборки отдельно.</p>
     <div class="actions" data-testid="hero-cta-group">
-      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.3.0-beta.1/FireLauncher-Setup-0.3.0-beta.1.exe" data-testid="hero-download-exe">Скачать EXE, 84 МБ</a>
-      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.3.0-beta.1/FireLauncher-0.3.0-beta.1-source.zip" data-testid="hero-download-zip">Исходный код, ZIP</a>
+      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-Setup-0.4.0.exe" data-testid="hero-download-exe">Скачать EXE, 84 МБ</a>
+      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-0.4.0-source.zip" data-testid="hero-download-zip">Исходный код, ZIP</a>
     </div>
     <p class="note" data-testid="hero-smartscreen-notice">Установщик без цифровой подписи. Если появится SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае».</p>
   </div>
@@ -65,6 +65,10 @@
     <article class="card" data-testid="feature-console">
       <h3>Консоль внутри</h3>
       <p>Журнал запуска и игры в окне лаунчера: фильтры «Предупреждения» и «Ошибки», копирование в один клик.</p>
+    </article>
+    <article class="card" data-testid="feature-updates">
+      <h3>Обновления с согласия</h3>
+      <p>Лаунчер сообщает о новой стабильной версии и показывает изменения. «Обновить» или «Позже» решаете вы.</p>
     </article>
     <article class="card" data-testid="feature-memory">
       <h3>Память и запуск</h3>
@@ -136,6 +140,19 @@
 
 <section class="wrap block" id="releases" data-testid="releases-section">
   <h2>Все сборки</h2>
+  <article class="card release" data-testid="release-0.4.0">
+    <div class="meta"><strong>0.4.0</strong><span class="tag tag-stable">Стабильная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
+    <h3>Автообновление</h3>
+    <ul class="points">
+      <li>Проверка новых стабильных версий на GitHub, кнопки «Обновить» и «Позже»</li>
+      <li>Прогресс скачивания, повтор при ошибке, перезапуск только по вашему согласию</li>
+      <li>Всё из предыдущих сборок: анимации и каталог модов</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-Setup-0.4.0.exe" data-testid="exe-0.4.0">Скачать EXE, 84 МБ</a>
+      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-0.4.0-source.zip" data-testid="zip-0.4.0">Исходный код, ZIP</a>
+    </div>
+  </article>
   <article class="card release" data-testid="release-0.3.0-beta.1">
     <div class="meta"><strong>0.3.0-beta.1</strong><span class="tag">Предварительная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
     <h3>Каталог модов Modrinth</h3>
@@ -164,16 +181,9 @@
   </article>
 </section>
 
-<section class="wrap block" data-testid="roadmap-section">
-  <h2>Что дальше</h2>
-  <p class="lead">Этой функции в лаунчере пока нет.</p>
-  <div class="modes">
-    <article class="card planned"><span class="tag">Следующая</span><h3>Автообновление</h3><p>Проверка новых версий через GitHub и установка только с вашего согласия.</p></article>
-  </div>
-</section>
-
 <section class="wrap block faq" id="faq" data-testid="faq-section">
   <h2>Частые вопросы</h2>
+  <details data-testid="faq-updates"><summary>Как обновляется лаунчер?</summary><p>Начиная с 0.4.0 он сам проверяет стабильные версии и предлагает обновиться. Сборки 0.2.0 и 0.3.0 этого не умеют: один раз установите 0.4.0 поверх вручную.</p></details>
   <details data-testid="faq-offline"><summary>Где работает офлайн-режим?</summary><p>В одиночной игре и на серверах без проверки лицензии.</p></details>
   <details data-testid="faq-microsoft"><summary>Почему не получается войти через Microsoft?</summary><p>Нужен свой Azure Client ID, а новые приложения проходят ручную проверку Mojang. До одобрения вход завершается ошибкой на последнем шаге. Подробные шаги есть в <a href="https://github.com/rrllqq216-rgb/firelauncher/tree/main/launcher#readme" data-testid="faq-readme-link">инструкции</a>.</p></details>
   <details data-testid="faq-smartscreen"><summary>Почему Windows предупреждает о файле?</summary><p>Установщик не подписан платным сертификатом, поэтому издатель для Windows неизвестен. Исходный код открыт в репозитории.</p></details>

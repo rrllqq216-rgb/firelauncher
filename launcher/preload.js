@@ -44,6 +44,13 @@ contextBridge.exposeInMainWorld('fire', {
     plan: (instanceId, projectId, versionId) => ipcRenderer.invoke('catalog:plan', instanceId, projectId, versionId),
     install: (instanceId, projectId, versionId) => ipcRenderer.invoke('catalog:install', instanceId, projectId, versionId)
   },
+  update: {
+    get: () => ipcRenderer.invoke('update:get'),
+    check: () => ipcRenderer.invoke('update:check'),
+    download: () => ipcRenderer.invoke('update:download'),
+    install: () => ipcRenderer.invoke('update:install'),
+    onState: (fn) => on('update:state', fn)
+  },
   settings: {
     get: () => ipcRenderer.invoke('settings:get'),
     set: (partial) => ipcRenderer.invoke('settings:set', partial)

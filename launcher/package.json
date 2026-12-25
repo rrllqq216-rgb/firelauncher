@@ -1,6 +1,6 @@
 {
   "name": "firelauncher",
-  "version": "0.3.0-beta.1",
+  "version": "0.4.0",
   "description": "FireLauncher — лаунчер Minecraft с поддержкой FireClient",
   "main": "main.js",
   "author": "FireLauncher",
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "adm-zip": "^0.6.1",
+    "electron-updater": "^6.3.9",
     "minecraft-launcher-core": "^3.17.3",
     "prismarine-auth": "^3.1.1"
   },
@@ -23,6 +24,11 @@
   },
   "build": {
     "appId": "ru.firelauncher.app",
+    "publish": {
+      "provider": "github",
+      "owner": "rrllqq216-rgb",
+      "repo": "firelauncher"
+    },
     "productName": "FireLauncher",
     "files": [
       "main.js",

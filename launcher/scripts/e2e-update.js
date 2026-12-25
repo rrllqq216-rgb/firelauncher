@@ -1,0 +1,77 @@
+// Windows CI: update an installed older build to the latest stable release through the real UI.
+const { chromium } = require('playwright-core');
+const { spawn, execFileSync } = require('child_process');
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const exe = path.join(process.env.LOCALAPPDATA, 'Programs', 'firelauncher', 'FireLauncher.exe');
+const expected = process.env.EXPECTED_VERSION;
+const id = (name) => `[data-testid="${name}"]`;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const powershell = (command) => execFileSync('powershell', ['-NoProfile', '-Command', command]).toString().trim();
+const installedVersion = () => powershell(`(Get-Item '${exe}').VersionInfo.ProductVersion`);
+const running = () => Number(powershell('@(Get-Process FireLauncher -ErrorAction SilentlyContinue).Count'));
+const step = (name) => console.log('PASS', name);
+
+async function open() {
+  spawn(exe, ['--remote-debugging-port=9222'], { detached: true, stdio: 'ignore' }).unref();
+  for (let attempt = 0; attempt < 40; attempt++) {
+    await sleep(1000);
+    try {
+      const browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
+      const page = browser.contexts()[0].pages()[0];
+      if (page) {
+        page.setDefaultTimeout(90000);
+        return page;
+      }
+    } catch {}
+  }
+  throw new Error('Launcher did not start');
+}
+
+(async () => {
+  assert(installedVersion().startsWith('0.3.9'), installedVersion());
+  let page = await open();
+  await page.waitForSelector(id('update-dialog'));
+  assert((await page.textContent(`${id('update-dialog')} h2`)).includes(expected));
+  await page.screenshot({ path: 'update-1-offer.png' });
+  step('new stable version offered with notes');
+
+  await page.click(id('update-later-button'));
+  await sleep(8000);
+  assert.strictEqual((await page.evaluate(() => window.fire.update.get())).status, 'available');
+  step('Later keeps the current version and downloads nothing');
+
+  if (await page.locator(id('login-screen')).isVisible()) {
+    await page.fill(id('offline-username-input'), 'Steve');
+    await page.click(id('login-offline-button'));
+  }
+  await page.click(id('update-badge'));
+  await page.click(id('update-download-button'));
+  await page.waitForSelector(id('update-restart-button'), { timeout: 420000 });
+  await page.screenshot({ path: 'update-2-ready.png' });
+  step('downloaded after consent');
+
+  await page.click(id('update-later-button'));
+  await page.evaluate(() => window.fire.window.control('close')).catch(() => {});
+  await sleep(25000);
+  assert(installedVersion().startsWith('0.3.9'), installedVersion());
+  assert.strictEqual(running(), 0);
+  step('closing the launcher does not install without consent');
+
+  page = await open();
+  await page.waitForSelector(id('update-download-button'));
+  await page.click(id('update-download-button'));
+  await page.click(id('update-restart-button'), { timeout: 420000 });
+  for (let attempt = 0; attempt < 60 && !(fs.existsSync(exe) && installedVersion().startsWith(expected) && running()); attempt++) await sleep(3000);
+  assert(installedVersion().startsWith(expected), installedVersion());
+  step(`updated to ${installedVersion()}`);
+  await sleep(10000);
+  assert(running() > 0);
+  step('launcher restarted after the update');
+  process.exit(0);
+})().catch((e) => {
+  console.error('FAIL', e.message);
+  process.exit(1);
+});

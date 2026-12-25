@@ -10,6 +10,8 @@ const { exportPack, previewPack, importPack } = require('./src/packs');
 const { detectJava, listManagedJava, recommendedRamMb } = require('./src/java');
 const { listReleases, listFabricLoaders, listFabricGameVersions } = require('./src/versions');
 const catalog = require('./src/modrinth');
+const { autoUpdater } = require('electron-updater');
+const { createUpdater } = require('./src/updater');
 const { launchGame } = require('./src/launcher-core');
 
 let win;
@@ -148,6 +150,21 @@ ipcMain.handle('catalog:install', async (_e, id, projectId, versionId) => {
   } finally {
     installingMod = false;
   }
+});
+
+const updater = createUpdater({
+  autoUpdater,
+  currentVersion: app.getVersion(),
+  supported: app.isPackaged && process.platform === 'win32',
+  onState: (state) => send('update:state', state)
+});
+ipcMain.handle('update:get', () => updater.get());
+ipcMain.handle('update:check', () => updater.check());
+ipcMain.handle('update:download', () => updater.download());
+ipcMain.handle('update:install', () => {
+  if (gameState !== 'idle') throw new Error('Сначала закройте игру');
+  if (installingMod) throw new Error('Дождитесь окончания установки мода');
+  updater.install();
 });
 
 ipcMain.handle('background:get', (_e, id) => readBackground(id));

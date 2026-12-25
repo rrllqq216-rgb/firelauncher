@@ -1,0 +1,41 @@
+name: Windows update check
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and install an older version
+        shell: pwsh
+        working-directory: launcher
+        run: |
+          yarn install --frozen-lockfile
+          npx electron-builder --win nsis --x64 --publish never "-c.extraMetadata.version=0.3.9"
+          $p = Start-Process (Get-Item dist/FireLauncher-Setup-0.3.9.exe).FullName -ArgumentList '/S' -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Installer exit code $($p.ExitCode)" }
+          Start-Sleep 5
+          Get-Process FireLauncher -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Update through the launcher
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $env:EXPECTED_VERSION = (gh release view --repo $env:GITHUB_REPOSITORY --json tagName -q .tagName).TrimStart('v')
+          npm install --prefix "$env:RUNNER_TEMP/e2e" playwright-core@1
+          $env:NODE_PATH = "$env:RUNNER_TEMP/e2e/node_modules"
+          node launcher/scripts/e2e-update.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: update-screens
+          path: update-*.png

@@ -45,6 +45,7 @@
       <button class="nav-item" data-view="console" data-testid="nav-tab-console"><span data-icon="terminal"></span>Консоль</button>
       <button class="nav-item" data-view="settings" data-testid="nav-tab-settings"><span data-icon="sliders"></span>Настройки</button>
     </nav>
+    <button class="update-badge hidden" id="update-badge" data-testid="update-badge"></button>
     <button class="account-card" id="account-card" data-testid="active-account-card">
       <span class="avatar" id="account-avatar"></span>
       <span class="account-info">
@@ -162,6 +163,7 @@
         <button data-tab="launch" data-testid="settings-tab-launch">Запуск</button>
         <button data-tab="files" data-testid="settings-tab-files">Файлы</button>
         <button data-tab="motion" data-testid="settings-tab-motion">Анимации</button>
+        <button data-tab="updates" data-testid="settings-tab-updates">Обновления</button>
       </div>
 
       <div class="settings-pane" data-pane="accounts">
@@ -221,6 +223,18 @@
         </div>
       </div>
 
+      <div class="settings-pane hidden" data-pane="updates">
+        <div class="setting">
+          <label>Версия FireLauncher</label>
+          <div class="inline-form">
+            <p id="update-current" class="path" data-testid="update-current-version"></p>
+            <button class="btn" id="btn-check-update" data-testid="update-check-button">Проверить обновления</button>
+          </div>
+          <p class="hint" id="update-hint" role="status" data-testid="update-hint"></p>
+          <p class="hint">Лаунчер проверяет стабильные версии при запуске. Без вашего согласия ничего не скачивается и не устанавливается.</p>
+        </div>
+      </div>
+
       <div class="settings-pane hidden" data-pane="files">
         <div class="setting">
           <label>Папка игры</label>
@@ -263,5 +277,6 @@
 <script src="fireclient.js"></script>
 <script src="settings.js"></script>
 <script src="renderer.js"></script>
+<script src="update.js"></script>
 </body>
 </html>
