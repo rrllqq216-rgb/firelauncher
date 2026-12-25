@@ -1,5 +1,7 @@
 # Прогресс релизов
 
+Сайт: https://rrllqq216-rgb.github.io/firelauncher/ (папка `docs/`, только HTML и CSS)
+
 | Функция | Статус |
 |---|---|
 | Animation System | Реализована, предварительная сборка 0.2.0-beta.1. Ожидает проверки владельцем на Windows |
