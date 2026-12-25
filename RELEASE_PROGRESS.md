@@ -12,6 +12,11 @@
 
 - EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-Setup-0.4.0.exe
 - ZIP: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-0.4.0-source.zip
+- SHA-256 EXE: fd040599c8d0f275a98a03cdd25a38cb2ca980034dcce12745bbbc17fa902efe
+
+Проверено на Windows в GitHub Actions: сборка 0.3.9 предложила 0.4.0, «Позже» ничего не скачало, без согласия обновление не установилось даже после закрытия, после «Обновить» и «Перезапустить» установилась 0.4.0 и лаунчер открылся. Ссылки скачиваются.
+
+Не проверено: запуск Minecraft с модами из каталога.
 
 ## 0.3.0-beta.1, каталог модов (2026-12-25)
 
