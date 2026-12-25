@@ -16,6 +16,8 @@ const DEFAULTS = {
   fastLaunch: true,
   animationMode: 'high',
   animationSpeed: 1,
+  safeMode: true,
+  safeModeLevel: 'soft',
   gameDir: '',
   instances: null,
   activeInstanceId: null

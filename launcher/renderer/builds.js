@@ -7,6 +7,7 @@ async function refreshBuilds() {
   renderPlay();
   renderVersions();
   renderFireclient();
+  renderMods();
 }
 
 async function selectBuild(id) {

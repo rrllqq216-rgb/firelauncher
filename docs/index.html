@@ -15,6 +15,7 @@
     <a class="logo" href="#top" data-testid="nav-logo"><img src="icon.png" alt="" width="28" height="28">FireLauncher</a>
     <nav data-testid="nav-links" aria-label="Разделы">
       <a href="#features" data-testid="nav-features">Возможности</a>
+      <a href="#mods" data-testid="nav-mods">Моды</a>
       <a href="#builds" data-testid="nav-builds">Сборки</a>
       <a href="#fireclient" data-testid="nav-fireclient">FireClient</a>
       <a href="#animations" data-testid="nav-animations">Анимации</a>
@@ -30,12 +31,12 @@
 
 <section class="hero wrap" data-testid="hero-section">
   <div class="hero-text">
-    <p class="badge" data-testid="hero-badge">0.2.0-beta.1, предварительная · Windows 64-bit</p>
+    <p class="badge" data-testid="hero-badge">0.3.0-beta.1, предварительная · Windows 64-bit</p>
     <h1 data-testid="hero-title">Minecraft <em>зажигается</em> в один клик</h1>
-    <p class="lead" data-testid="hero-lead">FireLauncher запускает релизные версии Vanilla и Fabric, сам скачивает нужную Java и держит миры и моды каждой сборки отдельно.</p>
+    <p class="lead" data-testid="hero-lead">FireLauncher запускает релизные версии Vanilla и Fabric, ставит моды с Modrinth, сам скачивает нужную Java и держит миры каждой сборки отдельно.</p>
     <div class="actions" data-testid="hero-cta-group">
-      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.2.0-beta.1/FireLauncher-Setup-0.2.0-beta.1.exe" data-testid="hero-download-exe">Скачать EXE, 84 МБ</a>
-      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.2.0-beta.1/FireLauncher-0.2.0-beta.1-source.zip" data-testid="hero-download-zip">Исходный код, ZIP</a>
+      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.3.0-beta.1/FireLauncher-Setup-0.3.0-beta.1.exe" data-testid="hero-download-exe">Скачать EXE, 84 МБ</a>
+      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.3.0-beta.1/FireLauncher-0.3.0-beta.1-source.zip" data-testid="hero-download-zip">Исходный код, ZIP</a>
     </div>
     <p class="note" data-testid="hero-smartscreen-notice">Установщик без цифровой подписи. Если появится SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае».</p>
   </div>
@@ -70,6 +71,20 @@
       <p>Рекомендуемый объём ОЗУ или свой, параметры Java и ускоренный запуск без повторной проверки файлов.</p>
     </article>
   </div>
+</section>
+
+<section class="wrap block split flip" id="mods" data-testid="mods-section">
+  <div>
+    <h2>Моды с Modrinth</h2>
+    <p class="lead">Каталог прямо в лаунчере. Показывает моды под версию выбранной Fabric-сборки и ставит их вместе с зависимостями.</p>
+    <ul class="points">
+      <li>Выбор Release или Beta, предупреждение, если есть только Beta. Alpha не ставится</li>
+      <li>Список зависимостей до установки</li>
+      <li>Safe Mode включён по умолчанию: от 1 000 загрузок, строгий уровень от 100 000, скрывает не прошедшие модерацию проекты</li>
+    </ul>
+    <p class="note">Safe Mode не гарантирует безопасность модов. Антивирусной проверки файлов нет.</p>
+  </div>
+  <figure class="shot"><img src="screens/mods.png" alt="Каталог модов с включённым Safe Mode" width="1180" height="740" loading="lazy"></figure>
 </section>
 
 <section class="wrap block split" id="builds" data-testid="builds-section">
@@ -121,6 +136,19 @@
 
 <section class="wrap block" id="releases" data-testid="releases-section">
   <h2>Все сборки</h2>
+  <article class="card release" data-testid="release-0.3.0-beta.1">
+    <div class="meta"><strong>0.3.0-beta.1</strong><span class="tag">Предварительная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
+    <h3>Каталог модов Modrinth</h3>
+    <ul class="points">
+      <li>Поиск модов под версию Fabric-сборки и установка с зависимостями</li>
+      <li>Выбор Release или Beta</li>
+      <li>Safe Mode: мягкий и строгий уровни</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.3.0-beta.1/FireLauncher-Setup-0.3.0-beta.1.exe" data-testid="exe-0.3.0-beta.1">Скачать EXE, 84 МБ</a>
+      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.3.0-beta.1/FireLauncher-0.3.0-beta.1-source.zip" data-testid="zip-0.3.0-beta.1">Исходный код, ZIP</a>
+    </div>
+  </article>
   <article class="card release" data-testid="release-0.2.0-beta.1">
     <div class="meta"><strong>0.2.0-beta.1</strong><span class="tag">Предварительная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
     <h3>Animation System</h3>
@@ -138,10 +166,9 @@
 
 <section class="wrap block" data-testid="roadmap-section">
   <h2>Что дальше</h2>
-  <p class="lead">Этих функций в лаунчере пока нет.</p>
+  <p class="lead">Этой функции в лаунчере пока нет.</p>
   <div class="modes">
-    <article class="card planned"><span class="tag">Следующая</span><h3>Каталог модов Modrinth</h3><p>Поиск с подбором под версию игры, выбор Release или Beta и Safe Mode.</p></article>
-    <article class="card planned"><span class="tag">После каталога</span><h3>Автообновление</h3><p>Проверка новых версий через GitHub и установка только с вашего согласия.</p></article>
+    <article class="card planned"><span class="tag">Следующая</span><h3>Автообновление</h3><p>Проверка новых версий через GitHub и установка только с вашего согласия.</p></article>
   </div>
 </section>
 

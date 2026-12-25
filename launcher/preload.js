@@ -38,6 +38,12 @@ contextBridge.exposeInMainWorld('fire', {
     import: () => ipcRenderer.invoke('pack:import'),
     pathOf: (file) => webUtils.getPathForFile(file)
   },
+  catalog: {
+    search: (instanceId, query, offset) => ipcRenderer.invoke('catalog:search', instanceId, query, offset),
+    options: (instanceId, projectId) => ipcRenderer.invoke('catalog:options', instanceId, projectId),
+    plan: (instanceId, projectId, versionId) => ipcRenderer.invoke('catalog:plan', instanceId, projectId, versionId),
+    install: (instanceId, projectId, versionId) => ipcRenderer.invoke('catalog:install', instanceId, projectId, versionId)
+  },
   settings: {
     get: () => ipcRenderer.invoke('settings:get'),
     set: (partial) => ipcRenderer.invoke('settings:set', partial)
@@ -59,6 +65,7 @@ contextBridge.exposeInMainWorld('fire', {
   },
   onPackIncoming: (fn) => on('pack:incoming', fn),
   onPackProgress: (fn) => on('pack:progress', fn),
+  onCatalogProgress: (fn) => on('catalog:progress', fn),
   onGameState: (fn) => on('game:state', fn),
   onDeviceCode: (fn) => on('auth:deviceCode', fn),
   onConsoleLine: (fn) => on('console:line', fn),

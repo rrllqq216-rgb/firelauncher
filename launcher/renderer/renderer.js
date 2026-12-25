@@ -6,6 +6,7 @@ window.fire.onProgress(setProgress);
 window.fire.onGameState(onGameState);
 window.fire.onPackIncoming(openImport);
 window.fire.onPackProgress(setImportProgress);
+window.fire.onCatalogProgress(setModProgress);
 window.fire.onDeviceCode(showDeviceCode);
 
 async function boot() {

@@ -14,6 +14,8 @@
 .choice button, .shots button { transition: background-color var(--color), box-shadow var(--color); }
 .build-card { transition: background-color var(--color), box-shadow var(--color), transform var(--color) var(--ease); }
 
+.mod-card { animation: enter var(--enter) var(--ease) backwards; }
+
 @keyframes enter { from { opacity: 0; transform: translateY(var(--shift)); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes toast-in { from { opacity: 0; transform: translateX(calc(var(--shift) * 2)); } }

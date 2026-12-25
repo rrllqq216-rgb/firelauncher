@@ -45,8 +45,21 @@ npm run dist
 - `renderer/motion.css`, `renderer/motion.js`: анимации (режимы High, Low, Off и скорость от 0,5× до 2×)
 - `renderer/`: интерфейс, по файлу на вкладку (`play`, `builds`, `versions`, `fireclient`, `console`, `settings`), общие функции в `ui.js`
 - `resources/fireclient-0.1.0.jar`: мод FireClient
+- `src/modrinth.js`, `renderer/mods.js`: каталог модов
 
 - `src/packs.js`, `src/backgrounds.js`: файлы сборок `.firepack` и фоны
+
+## Моды
+
+Вкладка «Моды» ищет на Modrinth моды под версию выбранной Fabric-сборки и кладёт их в её папку `mods` вместе с обязательными зависимостями. Ставятся только Release и Beta.
+
+Safe Mode (включён по умолчанию):
+
+- мягкий уровень показывает проекты от 1 000 загрузок, строгий от 100 000;
+- скрываются и не устанавливаются проекты, статус которых на Modrinth известен и не равен `approved` или `archived`;
+- если статус получить не удалось, проект не скрывается.
+
+Популярность не доказывает безопасность. Антивирусной проверки файлов нет.
 
 ## Java
 

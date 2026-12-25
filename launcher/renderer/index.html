@@ -2,7 +2,7 @@
 <html lang="ru" data-motion="off">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.modrinth.com" />
 <title>FireLauncher</title>
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="motion.css" />
@@ -39,6 +39,7 @@
       <span class="nav-glider" id="nav-glider"></span>
       <button class="nav-item" data-view="play" data-testid="nav-tab-play"><span data-icon="play"></span>Играть</button>
       <button class="nav-item" data-view="builds" data-testid="nav-tab-builds"><span data-icon="boxes"></span>Сборки<em id="nav-builds-count"></em></button>
+      <button class="nav-item" data-view="mods" data-testid="nav-tab-mods"><span data-icon="puzzle"></span>Моды</button>
       <button class="nav-item" data-view="versions" data-testid="nav-tab-versions"><span data-icon="layers"></span>Версии</button>
       <button class="nav-item" data-view="fireclient" data-testid="nav-tab-fireclient"><span data-icon="flame"></span>FireClient</button>
       <button class="nav-item" data-view="console" data-testid="nav-tab-console"><span data-icon="terminal"></span>Консоль</button>
@@ -93,6 +94,21 @@
         <button class="btn btn-primary" id="btn-create-build" data-testid="builds-create-button"><span data-icon="plus"></span>Создать сборку</button>
       </div>
       <div id="builds-grid" class="builds-grid" data-testid="builds-grid"></div>
+    </section>
+
+    <section id="view-mods" class="view hidden" data-testid="view-mods">
+      <div class="view-head">
+        <h1>Моды</h1>
+        <select id="mods-build" aria-label="Сборка для модов" data-testid="mods-build-select"></select>
+        <label class="search"><span data-icon="search"></span><input id="mods-search" type="text" placeholder="Найти мод" autocomplete="off" data-testid="mods-search-input" /></label>
+      </div>
+      <div class="safe-bar" data-testid="safe-mode-bar">
+        <button class="toggle" role="switch" id="toggle-safe" aria-label="Safe Mode" data-testid="safe-mode-toggle"></button>
+        <div class="safe-text"><strong>Safe Mode</strong><small id="safe-note" data-testid="safe-mode-note"></small></div>
+        <div class="segmented" id="safe-level"><button data-level="soft" data-testid="safe-level-soft">От 1 000 загрузок</button><button data-level="strict" data-testid="safe-level-strict">От 100 000</button></div>
+      </div>
+      <div id="mods-list" data-testid="mods-list"></div>
+      <div id="mods-status" data-testid="mods-status"></div>
     </section>
 
     <section id="view-versions" class="view hidden" data-testid="view-versions">
@@ -243,6 +259,7 @@
 <script src="background.js"></script>
 <script src="packs.js"></script>
 <script src="versions.js"></script>
+<script src="mods.js"></script>
 <script src="fireclient.js"></script>
 <script src="settings.js"></script>
 <script src="renderer.js"></script>

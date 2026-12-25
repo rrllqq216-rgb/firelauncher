@@ -9,12 +9,14 @@ const { readBackground, removeBackground, screenshotPath, listScreenshots, setBa
 const { exportPack, previewPack, importPack } = require('./src/packs');
 const { detectJava, listManagedJava, recommendedRamMb } = require('./src/java');
 const { listReleases, listFabricLoaders, listFabricGameVersions } = require('./src/versions');
+const catalog = require('./src/modrinth');
 const { launchGame } = require('./src/launcher-core');
 
 let win;
 let gameState = 'idle';
 let gameProcess = null;
 let pendingPack = null;
+let installingMod = false;
 
 const PACK_FILTER = [{ name: 'Сборка FireLauncher', extensions: ['firepack'] }];
 const packFromArgs = (args) => args.slice(1).find((a) => a.endsWith('.firepack')) || null;
@@ -132,6 +134,20 @@ ipcMain.handle('instances:remove', async (_e, id) => {
   }
   removeBackground(id);
   forgetInstance(id);
+});
+
+ipcMain.handle('catalog:search', (_e, id, query, offset) => catalog.search(id, query, offset));
+ipcMain.handle('catalog:options', (_e, id, projectId) => catalog.options(id, projectId));
+ipcMain.handle('catalog:plan', (_e, id, projectId, versionId) => catalog.plan(id, projectId, versionId));
+ipcMain.handle('catalog:install', async (_e, id, projectId, versionId) => {
+  if (gameState !== 'idle') throw new Error('Сначала закройте игру');
+  if (installingMod) throw new Error('Дождитесь окончания другой установки');
+  installingMod = true;
+  try {
+    return await catalog.install(id, projectId, versionId, (p) => send('catalog:progress', p));
+  } finally {
+    installingMod = false;
+  }
 });
 
 ipcMain.handle('background:get', (_e, id) => readBackground(id));

@@ -87,6 +87,7 @@ nav a:hover { color: var(--text); }
 .steps li { counter-increment: step; padding-top: 20px; border-top: 2px solid var(--line); }
 .steps li::before { content: "0" counter(step); display: block; margin-bottom: 10px; color: var(--accent); font: 750 32px Unbounded, sans-serif; }
 
+.release + .release { margin-top: 20px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
 .meta strong { color: var(--text); }
 .tag { display: inline-block; padding: 1px 9px; border-radius: 5px; background: #2e251b; color: #f2c35b; font-size: 13px; font-weight: 700; }
