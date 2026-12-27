@@ -8,6 +8,16 @@
 | Каталог модов (Modrinth) | Реализован, предварительная сборка 0.3.0-beta.1. Ожидает проверки владельцем |
 | Автообновление | Готово в стабильной версии 0.4.0 |
 
+## 0.5.0, «Мои моды», стабильная (2026-12-27)
+
+- EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-Setup-0.5.0.exe
+- ZIP: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-0.5.0-source.zip
+- SHA-256 EXE: ba19b7b7e92922b3d17f7487d7a8f80f63fb43113ac7346416b8fc38fac9a00a
+
+Проверено на Windows в GitHub Actions: установка и открытие, обновление с 0.3.9 до 0.5.0, выключение мода и удаление в корзину. Ссылки скачиваются.
+
+Не проверено: запуск Minecraft с модами.
+
 ## 0.4.0, автообновление, стабильная (2026-12-25)
 
 - EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-Setup-0.4.0.exe
