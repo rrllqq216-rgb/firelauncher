@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class ClickGuiScreen extends Screen {
-	private static final int W = 440, H = 280, HEADER = 34, SIDEBAR = 112, MODULE_H = 30, SETTING_H = 20;
+	private static final int W = 440, H = 280, HEADER = 34, SIDEBAR = 112, MODULE_H = 30, SETTING_H = 20, CHOICE_H = 34;
 	private static Category selected = Category.HUD;
 	private static final Set<String> expanded = new HashSet<>();
 
@@ -56,8 +56,10 @@ public class ClickGuiScreen extends Screen {
 			int pinned = m.pinnedSettings();
 			int shown = open ? m.settings.size() : pinned;
 			for (Setting<?> s : m.settings.subList(0, shown)) {
-				rows.add(new Row(m, s, false, y, SETTING_H));
-				y += SETTING_H + 2;
+				// Choice buttons get their own line below the name.
+				int h = s instanceof ChoiceSetting<?> ? CHOICE_H : SETTING_H;
+				rows.add(new Row(m, s, false, y, h));
+				y += h + 2;
 			}
 			if (pinned > 0 && m.settings.size() > pinned) {
 				rows.add(new Row(m, null, true, y, SETTING_H));
@@ -161,21 +163,21 @@ public class ClickGuiScreen extends Screen {
 		g.drawCenteredString(font, text, x + w / 2, row.y + 6, hover ? Theme.ACCENT_LIGHT : Theme.MUTED);
 	}
 
-	/** Left edges of the choice buttons, right aligned; the last element is the right edge. */
-	private int[] choiceEdges(ChoiceSetting<?> c, int right) {
+	/** Left edges of the choice buttons; the last element is the right edge. */
+	private int[] choiceEdges(ChoiceSetting<?> c, int left) {
 		int[] edges = new int[c.options().length + 1];
-		edges[edges.length - 1] = right;
-		for (int i = c.options().length - 1; i >= 0; i--) edges[i] = edges[i + 1] - font.width(c.label(i)) - 10;
+		edges[0] = left;
+		for (int i = 0; i < c.options().length; i++) edges[i + 1] = edges[i] + font.width(c.label(i)) + 10;
 		return edges;
 	}
 
-	private <E extends Enum<E>> void renderChoice(GuiGraphics g, ChoiceSetting<E> c, int mx, int my, int right, int y) {
-		int[] edges = choiceEdges(c, right);
+	private <E extends Enum<E>> void renderChoice(GuiGraphics g, ChoiceSetting<E> c, int mx, int my, int left, int y) {
+		int[] edges = choiceEdges(c, left);
 		for (int i = 0; i < c.options().length; i++) {
 			boolean active = c.options()[i] == c.get();
-			boolean hover = Theme.inside(mx, my, edges[i], y + 3, edges[i + 1] - edges[i], 14);
-			Theme.rect(g, edges[i] + 1, y + 3, edges[i + 1] - 1, y + 17, active ? Theme.ACCENT_DARK : hover ? Theme.ROW_HOVER : Theme.ROW);
-			g.drawString(font, c.label(i), edges[i] + 5, y + 6, active || hover ? Theme.TEXT : Theme.MUTED, false);
+			boolean hover = Theme.inside(mx, my, edges[i], y + 17, edges[i + 1] - edges[i], 14);
+			Theme.rect(g, edges[i] + 1, y + 17, edges[i + 1] - 1, y + 31, active ? Theme.ACCENT_DARK : hover ? Theme.ROW_HOVER : Theme.ROW);
+			g.drawString(font, c.label(i), edges[i] + 5, y + 20, active || hover ? Theme.TEXT : Theme.MUTED, false);
 		}
 	}
 
@@ -184,7 +186,7 @@ public class ClickGuiScreen extends Screen {
 		g.fill(x, row.y, x + w, row.y + row.h, 0xFF191416);
 		g.drawString(font, row.setting.name, x + 8, row.y + 6, Theme.TEXT, false);
 		if (row.setting instanceof ChoiceSetting<?> c) {
-			renderChoice(g, c, mx, my, x + w - 3, row.y);
+			renderChoice(g, c, mx, my, x + 6, row.y);
 		} else if (row.setting instanceof BoolSetting b) {
 			Theme.toggle(g, x + w - 26, row.y + 5, animate(b, b.get()));
 		} else if (row.setting instanceof SliderSetting s) {
@@ -224,9 +226,9 @@ public class ClickGuiScreen extends Screen {
 			}
 			if (row.setting == null) return clickModule(row.module, mx, event.button(), cx, cw);
 			if (row.setting instanceof ChoiceSetting<?> c) {
-				int[] edges = choiceEdges(c, cx + 14 + cw - 20 - 3);
+				int[] edges = choiceEdges(c, cx + 14 + 6);
 				for (int i = 0; i < c.options().length; i++) {
-					if (mx >= edges[i] && mx < edges[i + 1]) c.select(i);
+					if (mx >= edges[i] && mx < edges[i + 1] && my >= row.y + 17 && my < row.y + 31) c.select(i);
 				}
 				Config.save();
 			} else if (row.setting instanceof BoolSetting b) {
