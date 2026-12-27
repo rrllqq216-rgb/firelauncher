@@ -1,6 +1,6 @@
 {
   "name": "firelauncher",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "FireLauncher — лаунчер Minecraft с поддержкой FireClient",
   "main": "main.js",
   "author": "FireLauncher",

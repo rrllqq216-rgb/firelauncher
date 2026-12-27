@@ -80,7 +80,7 @@ public class SwingStyles extends Module {
 			case FORWARD -> {
 				// The blade levels out quickly, then lunges away from the camera and back.
 				float aim = Math.min(1, Math.min(progress * 5, (1 - progress) * 3));
-				pose.translate(direction * -0.5f * aim, 0.24f * aim, -0.95f * swing);
+				pose.translate(direction * -0.5f * aim, 0.24f * aim, -0.6f * swing);
 				pose.mulPose(Axis.YP.rotationDegrees(direction * 12 * aim));
 				pose.mulPose(Axis.XP.rotationDegrees(-80 * aim));
 			}

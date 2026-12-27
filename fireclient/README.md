@@ -5,7 +5,7 @@
 ```
 ./gradlew build        (Windows: gradlew.bat build)
 ```
-Готовый мод: `build/libs/fireclient-0.1.0.jar`. Для работы нужен Fabric API (лаунчер ставит его сам).
+Готовый мод: `build/libs/fireclient-0.2.0.jar`. Для работы нужен Fabric API (лаунчер ставит его сам).
 
 Тест в IDE без лаунчера: `./gradlew runClient`.
 
@@ -16,7 +16,13 @@
 - Настройки: `.minecraft/config/fireclient.json`.
 
 ## Модули
-HUD: FPS, Координаты, Пинг, CPS, Нажатия клавиш, Броня · Визуал: Зум, Fullbright, Плащ · Оптимизация: Буст FPS.
+HUD: FPS, Координаты, Пинг, CPS, Нажатия клавиш, Броня · Визуал: Анимации удара, Зум, Fullbright, Плащ · Оптимизация: Буст FPS.
+
+## Анимации удара
+Боком, Прямо или 360 отдельно для мечей, топоров, инструментов, булавы, копья, трезубца и прочих предметов. Меняется только вид удара от первого лица.
+
+## Тест в игре
+`./gradlew runProductionClientGameTest` запускает настоящую игру и сохраняет снимки. На GitHub это делает `FireClient game test`.
 
 ## Лаунчер
 `launcher/fireclient-manager.js` — вызвать `syncFireClient(...)` перед запуском сборки.
