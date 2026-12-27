@@ -102,7 +102,7 @@ async function open() {
   step('VSync off and 30 FPS limit lifted before the game starts');
   assert(/java\.exe/i.test(fastJava()), fastJava());
   step(`high performance GPU set for ${fastJava()}`);
-  powershell('Get-Process FireLauncher, java -ErrorAction SilentlyContinue | Stop-Process -Force');
+  powershell('Get-Process FireLauncher, java -ErrorAction SilentlyContinue | Stop-Process -Force; exit 0');
   process.exit(0);
 })().catch((e) => {
   console.error('FAIL', e.message);

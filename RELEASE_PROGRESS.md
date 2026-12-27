@@ -8,6 +8,16 @@
 | Каталог модов (Modrinth) | Реализован, предварительная сборка 0.3.0-beta.1. Ожидает проверки владельцем |
 | Автообновление | Готово в стабильной версии 0.4.0 |
 
+## 0.5.1, исправление FPS 30, стабильная (2026-12-27)
+
+- EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.1/FireLauncher-Setup-0.5.1.exe
+- ZIP: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.1/FireLauncher-0.5.1-source.zip
+- SHA-256 EXE: df04c0188c742716ffe5ab506dd43951adbe4afe5287aa9b8f1e94cf10bfee5c
+
+Проверено на Windows в GitHub Actions: установка, обновление с 0.3.9, перед запуском выключается VSync, лимит 30 поднимается до 120, для java.exe записывается производительная видеокарта.
+
+Не проверено: FPS в самой игре (на сервере нет видеокарты). Тихая установка на сервере иногда падает (код -1073741819), повторный запуск проходит.
+
 ## 0.5.0, «Мои моды», стабильная (2026-12-27)
 
 - EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-Setup-0.5.0.exe
