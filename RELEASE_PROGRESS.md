@@ -8,6 +8,15 @@
 | Каталог модов (Modrinth) | Реализован, предварительная сборка 0.3.0-beta.1. Ожидает проверки владельцем |
 | Автообновление | Готово в стабильной версии 0.4.0 |
 
+## 0.6.0, FireClient: анимации удара (№14), стабильная (2026-12-27)
+
+- EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.6.0/FireLauncher-Setup-0.6.0.exe
+- ZIP: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.6.0/FireLauncher-0.6.0-source.zip
+
+Проверено в настоящей игре на GitHub (Linux): меню, выбор кнопками, сохранение, снимки ударов «Боком», «Прямо», «360», выключенный модуль. На Windows: установка и обновление лаунчера.
+
+Не проверено: ощущения в бою на компьютере владельца. Следующая функция №1 (таймеры эффектов) после слова «продолжай».
+
 ## 0.5.1, исправление FPS 30, стабильная (2026-12-27)
 
 - EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.1/FireLauncher-Setup-0.5.1.exe
