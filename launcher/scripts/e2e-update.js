@@ -90,6 +90,19 @@ async function open() {
   assert(!fs.existsSync(`${jar}.disabled`));
   await page.screenshot({ path: 'update-3-mods.png' });
   step('mod moved to the recycle bin');
+
+  const options = path.join(gameDir, 'options.txt');
+  fs.writeFileSync(options, 'enableVsync:true\nmaxFps:30\n');
+  await page.click(id('nav-tab-play'));
+  await page.click(id('play-button'));
+  const fastJava = () => powershell("(Get-ItemProperty 'HKCU:\\Software\\Microsoft\\DirectX\\UserGpuPreferences' -ErrorAction SilentlyContinue).PSObject.Properties | Where-Object { $_.Value -eq 'GpuPreference=2;' } | ForEach-Object Name");
+  const unlocked = () => fs.readFileSync(options, 'utf8').includes('enableVsync:false');
+  for (let attempt = 0; attempt < 100 && !(unlocked() && fastJava()); attempt++) await sleep(3000);
+  assert(unlocked() && fs.readFileSync(options, 'utf8').includes('maxFps:120'), fs.readFileSync(options, 'utf8'));
+  step('VSync off and 30 FPS limit lifted before the game starts');
+  assert(/java\.exe/i.test(fastJava()), fastJava());
+  step(`high performance GPU set for ${fastJava()}`);
+  powershell('Get-Process FireLauncher, java -ErrorAction SilentlyContinue | Stop-Process -Force');
   process.exit(0);
 })().catch((e) => {
   console.error('FAIL', e.message);

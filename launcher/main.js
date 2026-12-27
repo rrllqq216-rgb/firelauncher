@@ -13,6 +13,7 @@ const catalog = require('./src/modrinth');
 const { autoUpdater } = require('electron-updater');
 const { createUpdater } = require('./src/updater');
 const { launchGame } = require('./src/launcher-core');
+const { applyGpuPreference } = require('./src/performance');
 
 let win;
 let gameState = 'idle';
@@ -270,6 +271,17 @@ function setGameState(state, extra = {}) {
   send('game:state', { state, ...extra });
 }
 
+async function useFastGpu(javaPath) {
+  if (process.platform !== 'win32') return;
+  const { highPerformanceGpu: enabled, gpuEntries: owned } = getSettings();
+  try {
+    setSettings({ gpuEntries: await applyGpuPreference({ javaPath, enabled, owned }) });
+    if (enabled) send('console:line', '[FireLauncher] Игре назначена мощная видеокарта');
+  } catch (e) {
+    send('console:line', `[FireLauncher] Не удалось назначить видеокарту: ${e.message}`);
+  }
+}
+
 ipcMain.handle('game:stop', () => {
   if (gameProcess) gameProcess.kill();
 });
@@ -298,6 +310,8 @@ ipcMain.handle('game:launch', async (_e, instanceId) => {
       ramMaxMb,
       launchArgs: s.launchArgs,
       fastLaunch: s.fastLaunch,
+      unlockFps: s.unlockFps,
+      onJava: useFastGpu,
       account,
       fireclientEnabled: instance.fireclient,
       fireclientJar: path.join(__dirname, 'resources', 'fireclient-0.1.0.jar'),

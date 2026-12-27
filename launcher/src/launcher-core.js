@@ -9,6 +9,7 @@ const { ensureJava } = require('./java');
 
 const realCheckSum = Handler.prototype.checkSum;
 const { syncFireClient } = require('./fireclient-manager');
+const { unlockFps } = require('./performance');
 
 async function prepareFabricVersion(gameDir, mcVersion, loaderVersion, vanilla) {
   const customId = `${mcVersion}-fabric-${loaderVersion}`;
@@ -64,6 +65,11 @@ async function launchGame(options) {
   const required = detail.javaVersion?.majorVersion || 8;
   const javaPath = await ensureJava({ required, gameDir, onLine, onProgress });
   onLine(`[FireLauncher] Java: ${javaPath}`);
+  await options.onJava?.(javaPath);
+  if (options.unlockFps) {
+    unlockFps(instanceDir);
+    onLine('[FireLauncher] FPS: VSync и замедление без действий выключены');
+  }
 
   const version = { number: mcVersion, type: 'release' };
   if (loader === 'fabric') {

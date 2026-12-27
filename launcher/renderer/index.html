@@ -206,6 +206,14 @@
           <div><strong>Ускоренный запуск</strong><small>Не перепроверять уже скачанные файлы. Выключите, если игра повреждена и не стартует.</small></div>
           <button class="toggle" role="switch" id="toggle-fast-launch" aria-label="Ускоренный запуск" data-testid="fast-launch-toggle"></button>
         </div>
+        <div class="switch-row">
+          <div><strong>Снять ограничение FPS</strong><small>Перед запуском выключать VSync и замедление без действий, а лимит ниже 60 поднимать до 120.</small></div>
+          <button class="toggle" role="switch" id="toggle-unlock-fps" aria-label="Снять ограничение FPS" data-testid="unlock-fps-toggle"></button>
+        </div>
+        <div class="switch-row">
+          <div><strong>Мощная видеокарта</strong><small>Просить Windows запускать игру на производительной видеокарте.</small></div>
+          <button class="toggle" role="switch" id="toggle-gpu" aria-label="Мощная видеокарта" data-testid="gpu-toggle"></button>
+        </div>
         <div class="setting">
           <label for="launch-args">Параметры запуска Java</label>
           <textarea id="launch-args" data-testid="launch-args-input" rows="4" spellcheck="false" placeholder="-XX:+UseG1GC"></textarea>

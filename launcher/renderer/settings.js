@@ -97,6 +97,8 @@ function applySettings() {
   $('launch-args').value = s.launchArgs;
   $('gamedir-path').textContent = s.gameDir;
   setToggle($('toggle-fast-launch'), s.fastLaunch);
+  setToggle($('toggle-unlock-fps'), s.unlockFps);
+  setToggle($('toggle-gpu'), s.highPerformanceGpu);
   applyMotion(s.animationMode, s.animationSpeed);
 }
 
@@ -160,6 +162,12 @@ $('toggle-fast-launch').addEventListener('click', async () => {
   await saveSettings({ fastLaunch: !state.settings.fastLaunch });
   setToggle($('toggle-fast-launch'), state.settings.fastLaunch);
 });
+for (const [id, key] of [['toggle-unlock-fps', 'unlockFps'], ['toggle-gpu', 'highPerformanceGpu']]) {
+  $(id).addEventListener('click', async () => {
+    await saveSettings({ [key]: !state.settings[key] });
+    setToggle($(id), state.settings[key]);
+  });
+}
 $('btn-save-launch').addEventListener('click', async () => {
   await saveSettings({ launchArgs: $('launch-args').value });
   toast('Параметры запуска сохранены');
