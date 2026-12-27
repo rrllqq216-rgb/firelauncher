@@ -45,7 +45,7 @@ npm run dist
 - `renderer/motion.css`, `renderer/motion.js`: анимации (режимы High, Low, Off и скорость от 0,5× до 2×)
 - `renderer/`: интерфейс, по файлу на вкладку (`play`, `builds`, `versions`, `fireclient`, `console`, `settings`), общие функции в `ui.js`
 - `resources/fireclient-0.1.0.jar`: мод FireClient
-- `src/modrinth.js`, `renderer/mods.js`: каталог модов
+- `src/modrinth.js`, `renderer/mods.js`, `renderer/mymods.js`: каталог и список модов
 
 - `src/packs.js`, `src/backgrounds.js`: файлы сборок `.firepack` и фоны
 
@@ -60,6 +60,8 @@ Safe Mode (включён по умолчанию):
 - если статус получить не удалось, проект не скрывается.
 
 Популярность не доказывает безопасность. Антивирусной проверки файлов нет.
+
+Переключатель «Мои моды» показывает моды выбранной сборки. Выключение переименовывает файл в `.jar.disabled`, удаление переносит его в корзину. Мод FireClient и добавленный для него Fabric API управляются лаунчером.
 
 ## Обновления
 

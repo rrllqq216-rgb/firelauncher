@@ -70,6 +70,26 @@ async function open() {
   await sleep(10000);
   assert(running() > 0);
   step('launcher restarted after the update');
+
+  powershell('Get-Process FireLauncher -ErrorAction SilentlyContinue | Stop-Process -Force');
+  await sleep(3000);
+  page = await open();
+  const { gameDir } = await page.evaluate(() => window.fire.settings.get());
+  const jar = path.join(gameDir, 'mods', 'e2e-test.jar');
+  fs.mkdirSync(path.dirname(jar), { recursive: true });
+  fs.writeFileSync(jar, 'test');
+  await page.click(id('nav-tab-mods'));
+  await page.click(id('mods-tab-installed'));
+  await page.click(id('my-mod-toggle-e2e-test.jar'));
+  await page.waitForSelector(id('my-mod-toggle-e2e-test.jar.disabled'));
+  assert(fs.existsSync(`${jar}.disabled`) && !fs.existsSync(jar));
+  step('mod disabled');
+  await page.click(id('my-mod-delete-e2e-test.jar.disabled'));
+  await page.click(id('my-mod-confirm-button'));
+  await page.waitForSelector(id('my-mods-empty'));
+  assert(!fs.existsSync(`${jar}.disabled`));
+  await page.screenshot({ path: 'update-3-mods.png' });
+  step('mod moved to the recycle bin');
   process.exit(0);
 })().catch((e) => {
   console.error('FAIL', e.message);

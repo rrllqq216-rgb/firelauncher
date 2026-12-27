@@ -51,6 +51,11 @@ contextBridge.exposeInMainWorld('fire', {
     install: () => ipcRenderer.invoke('update:install'),
     onState: (fn) => on('update:state', fn)
   },
+  mods: {
+    list: (instanceId) => ipcRenderer.invoke('mods:list', instanceId),
+    setEnabled: (instanceId, file, enabled) => ipcRenderer.invoke('mods:setEnabled', instanceId, file, enabled),
+    remove: (instanceId, file) => ipcRenderer.invoke('mods:remove', instanceId, file)
+  },
   settings: {
     get: () => ipcRenderer.invoke('settings:get'),
     set: (partial) => ipcRenderer.invoke('settings:set', partial)

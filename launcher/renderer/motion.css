@@ -16,6 +16,8 @@
 
 .mod-card { animation: enter var(--enter) var(--ease) backwards; }
 
+.still .mod-card { animation: none; }
+
 @keyframes enter { from { opacity: 0; transform: translateY(var(--shift)); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes toast-in { from { opacity: 0; transform: translateX(calc(var(--shift) * 2)); } }

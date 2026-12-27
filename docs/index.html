@@ -31,12 +31,12 @@
 
 <section class="hero wrap" data-testid="hero-section">
   <div class="hero-text">
-    <p class="badge" data-testid="hero-badge">0.4.0, стабильная · Windows 64-bit</p>
+    <p class="badge" data-testid="hero-badge">0.5.0, стабильная · Windows 64-bit</p>
     <h1 data-testid="hero-title">Minecraft <em>зажигается</em> в один клик</h1>
     <p class="lead" data-testid="hero-lead">FireLauncher запускает релизные версии Vanilla и Fabric, ставит моды с Modrinth, сам скачивает нужную Java и держит миры каждой сборки отдельно.</p>
     <div class="actions" data-testid="hero-cta-group">
-      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-Setup-0.4.0.exe" data-testid="hero-download-exe">Скачать EXE, 84 МБ</a>
-      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.4.0/FireLauncher-0.4.0-source.zip" data-testid="hero-download-zip">Исходный код, ZIP</a>
+      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-Setup-0.5.0.exe" data-testid="hero-download-exe">Скачать EXE, 84 МБ</a>
+      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-0.5.0-source.zip" data-testid="hero-download-zip">Исходный код, ZIP</a>
     </div>
     <p class="note" data-testid="hero-smartscreen-notice">Установщик без цифровой подписи. Если появится SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае».</p>
   </div>
@@ -84,6 +84,7 @@
     <ul class="points">
       <li>Выбор Release или Beta, предупреждение, если есть только Beta. Alpha не ставится</li>
       <li>Список зависимостей до установки</li>
+      <li>«Мои моды»: выключение и удаление модов сборки с предупреждением о зависимостях</li>
       <li>Safe Mode включён по умолчанию: от 1 000 загрузок, строгий уровень от 100 000, скрывает не прошедшие модерацию проекты</li>
     </ul>
     <p class="note">Safe Mode не гарантирует безопасность модов. Антивирусной проверки файлов нет.</p>
@@ -140,6 +141,19 @@
 
 <section class="wrap block" id="releases" data-testid="releases-section">
   <h2>Все сборки</h2>
+  <article class="card release" data-testid="release-0.5.0">
+    <div class="meta"><strong>0.5.0</strong><span class="tag tag-stable">Стабильная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
+    <h3>Мои моды</h3>
+    <ul class="points">
+      <li>Список установленных модов каждой сборки</li>
+      <li>Выключение без удаления файла и удаление в корзину</li>
+      <li>Предупреждение, если от мода зависят другие</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn-main" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-Setup-0.5.0.exe" data-testid="exe-0.5.0">Скачать EXE, 84 МБ</a>
+      <a class="btn" href="https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.5.0/FireLauncher-0.5.0-source.zip" data-testid="zip-0.5.0">Исходный код, ZIP</a>
+    </div>
+  </article>
   <article class="card release" data-testid="release-0.4.0">
     <div class="meta"><strong>0.4.0</strong><span class="tag tag-stable">Стабильная</span><time datetime="2026-12-25">25 декабря 2026</time></div>
     <h3>Автообновление</h3>

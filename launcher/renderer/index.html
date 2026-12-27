@@ -97,11 +97,15 @@
       <div id="builds-grid" class="builds-grid" data-testid="builds-grid"></div>
     </section>
 
-    <section id="view-mods" class="view hidden" data-testid="view-mods">
+    <section id="view-mods" data-tab="catalog" class="view hidden" data-testid="view-mods">
       <div class="view-head">
         <h1>Моды</h1>
         <select id="mods-build" aria-label="Сборка для модов" data-testid="mods-build-select"></select>
         <label class="search"><span data-icon="search"></span><input id="mods-search" type="text" placeholder="Найти мод" autocomplete="off" data-testid="mods-search-input" /></label>
+      </div>
+      <div class="segmented mods-tabs" id="mods-tabs">
+        <button data-tab="catalog" class="active" data-testid="mods-tab-catalog">Каталог</button>
+        <button data-tab="installed" data-testid="mods-tab-installed">Мои моды</button>
       </div>
       <div class="safe-bar" data-testid="safe-mode-bar">
         <button class="toggle" role="switch" id="toggle-safe" aria-label="Safe Mode" data-testid="safe-mode-toggle"></button>
@@ -110,6 +114,7 @@
       </div>
       <div id="mods-list" data-testid="mods-list"></div>
       <div id="mods-status" data-testid="mods-status"></div>
+      <div id="mods-installed" data-testid="mods-installed"></div>
     </section>
 
     <section id="view-versions" class="view hidden" data-testid="view-versions">
@@ -274,6 +279,7 @@
 <script src="packs.js"></script>
 <script src="versions.js"></script>
 <script src="mods.js"></script>
+<script src="mymods.js"></script>
 <script src="fireclient.js"></script>
 <script src="settings.js"></script>
 <script src="renderer.js"></script>

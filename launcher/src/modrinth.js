@@ -48,12 +48,19 @@ async function projectsById(ids) {
   return new Map((await api('/projects', { ids })).map((p) => [p.id, p]));
 }
 
-async function installedMods(dir) {
-  const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => n.endsWith('.jar') && !n.startsWith(JAR_PREFIX)) : [];
+const modFiles = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /\.jar(\.disabled)?$/i.test(n)) : []);
+const isEnabled = (name) => !/\.disabled$/i.test(name);
+
+async function identify(dir, names) {
   if (!names.length) return new Map();
-  const byHash = Object.fromEntries(names.map((n) => [crypto.createHash('sha1').update(fs.readFileSync(path.join(dir, n))).digest('hex'), n]));
-  const known = await api('/version_files', {}, { hashes: Object.keys(byHash), algorithm: 'sha1' });
-  return new Map(Object.entries(known).map(([hash, version]) => [version.project_id, { file: byHash[hash], version }]));
+  const hashes = names.map((n) => crypto.createHash('sha1').update(fs.readFileSync(path.join(dir, n))).digest('hex'));
+  const known = await api('/version_files', {}, { hashes, algorithm: 'sha1' });
+  return new Map(names.flatMap((n, i) => (known[hashes[i]] ? [[n, known[hashes[i]]]] : [])));
+}
+
+async function installedMods(dir, enabled = true) {
+  const names = modFiles(dir).filter((n) => isEnabled(n) === enabled && !n.startsWith(JAR_PREFIX));
+  return new Map([...await identify(dir, names)].map(([file, version]) => [version.project_id, { file, version }]));
 }
 
 async function search(instanceId, query, offset = 0) {
@@ -100,6 +107,7 @@ async function options(instanceId, projectId) {
 async function resolve(instanceId, projectId, versionId) {
   const { mc, dir } = target(instanceId);
   const installed = await installedMods(dir);
+  const disabled = await installedMods(dir, false);
   const fits = (v) => Boolean(v) && v.version_type !== 'alpha' && v.game_versions.includes(mc) && v.loaders.includes('fabric');
   const chosen = await api(`/version/${encodeURIComponent(versionId)}`);
   if (chosen.project_id !== projectId || !fits(chosen)) throw new Error('Эта версия не подходит сборке');
@@ -153,7 +161,7 @@ async function resolve(instanceId, projectId, versionId) {
       downloads: projects.get(id)?.downloads ?? null,
       size: file.size,
       dependency: id !== projectId,
-      replaces: installed.get(id)?.file || null,
+      replaces: [installed.get(id)?.file, disabled.get(id)?.file].filter(Boolean),
       file
     };
   });
@@ -168,7 +176,7 @@ async function resolve(instanceId, projectId, versionId) {
 
 async function plan(instanceId, projectId, versionId) {
   const { items, present, clashes } = await resolve(instanceId, projectId, versionId);
-  return { items: items.map(({ file, ...item }) => item), present, clashes };
+  return { items: items.map(({ file, replaces, ...item }) => ({ ...item, replaces: replaces.length > 0 })), present, clashes };
 }
 
 async function download(dir, file) {
@@ -193,7 +201,7 @@ async function install(instanceId, projectId, versionId, onProgress) {
       onProgress({ task: names.length, total: items.length });
     }
     for (const item of items) {
-      if (item.replaces) fs.rmSync(path.join(dir, item.replaces), { force: true });
+      for (const old of item.replaces) fs.rmSync(path.join(dir, old), { force: true });
     }
     for (const name of names) fs.renameSync(path.join(dir, `${name}.part`), path.join(dir, name));
   } finally {
@@ -204,4 +212,61 @@ async function install(instanceId, projectId, versionId, onProgress) {
   return { installed: items.length };
 }
 
-module.exports = { search, options, plan, install };
+// The FireClient jar and the Fabric API added for it are managed by the launcher.
+function managedFiles(dir) {
+  const marker = path.join(dir, FABRIC_API_MARKER);
+  const fabricApi = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8').trim() : null;
+  return (name) => name.startsWith(JAR_PREFIX) || name === fabricApi;
+}
+
+async function list(instanceId) {
+  const dir = path.join(instanceDir(getInstance(instanceId).id), 'mods');
+  const names = modFiles(dir);
+  let checked = true;
+  let known = new Map();
+  let projects = new Map();
+  try {
+    known = await identify(dir, names);
+    projects = await projectsById([...new Set([...known.values()].map((v) => v.project_id))]);
+  } catch {
+    checked = false;
+  }
+  const managed = managedFiles(dir);
+  const titleOf = (file) => projects.get(known.get(file)?.project_id)?.title || file.replace(/\.jar(\.disabled)?$/i, '');
+  const requiredBy = (file) => {
+    const id = known.get(file)?.project_id;
+    if (!id) return [];
+    return names.filter((n) => n !== file && isEnabled(n) && known.get(n)?.dependencies.some((d) => d.dependency_type === 'required' && d.project_id === id)).map(titleOf);
+  };
+  const items = names.map((file) => {
+    const icon = projects.get(known.get(file)?.project_id)?.icon_url;
+    return {
+      file,
+      enabled: isEnabled(file),
+      managed: managed(file),
+      title: titleOf(file),
+      version: known.get(file)?.version_number || null,
+      icon: String(icon || '').startsWith(CDN) ? icon : null,
+      requiredBy: requiredBy(file)
+    };
+  }).sort((a, b) => a.title.localeCompare(b.title));
+  return { items, checked };
+}
+
+// Accepts only a file that is really in the mods folder, so no path can be injected.
+function modPath(instanceId, file) {
+  const dir = path.join(instanceDir(getInstance(instanceId).id), 'mods');
+  if (!modFiles(dir).includes(file)) throw new Error('Файл мода не найден');
+  if (managedFiles(dir)(file)) throw new Error('Этим файлом управляет лаунчер');
+  return path.join(dir, file);
+}
+
+function setEnabled(instanceId, file, enabled) {
+  const from = modPath(instanceId, file);
+  if (isEnabled(file) === Boolean(enabled)) return;
+  const to = enabled ? from.replace(/\.disabled$/i, '') : `${from}.disabled`;
+  if (fs.existsSync(to)) throw new Error('В папке уже есть такой файл. Удалите один из них');
+  fs.renameSync(from, to);
+}
+
+module.exports = { search, options, plan, install, list, setEnabled, modPath };

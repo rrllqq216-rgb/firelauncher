@@ -164,6 +164,11 @@ label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 7px; }
 .view-head select { width: 250px; }
 .safe-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 12px 16px; border-radius: 10px; background: var(--surface); }
 .safe-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mods-tabs { margin-bottom: 14px; }
+#view-mods[data-tab=installed] :is(.search, .safe-bar, #mods-list, #mods-status), #view-mods[data-tab=catalog] #mods-installed { display: none; }
+#view-mods .view-head select { margin-left: auto; }
+.mod-off .mod-icon, .mod-off .mod-body { opacity: .55; }
+.mod-managed { align-self: center; width: 122px; flex: none; font-size: 12px; color: var(--muted); text-align: center; }
 .mod-card { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .mod-icon { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: var(--radius); background: var(--surface-2); color: var(--muted); object-fit: cover; }
 .mod-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }

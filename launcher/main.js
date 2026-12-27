@@ -167,6 +167,25 @@ ipcMain.handle('update:install', () => {
   updater.install();
 });
 
+function assertModsFree() {
+  if (gameState !== 'idle') throw new Error('Сначала закройте игру');
+  if (installingMod) throw new Error('Дождитесь окончания установки мода');
+}
+ipcMain.handle('mods:list', (_e, id) => catalog.list(id));
+ipcMain.handle('mods:setEnabled', (_e, id, file, enabled) => {
+  assertModsFree();
+  catalog.setEnabled(id, file, enabled);
+});
+ipcMain.handle('mods:remove', async (_e, id, file) => {
+  assertModsFree();
+  const target = catalog.modPath(id, file);
+  try {
+    await shell.trashItem(target);
+  } catch {
+    throw new Error('Не удалось переместить мод в корзину. Закройте программы, которые его используют');
+  }
+});
+
 ipcMain.handle('background:get', (_e, id) => readBackground(id));
 ipcMain.handle('background:screenshots', (_e, id) => listScreenshots(getInstance(id).id));
 ipcMain.handle('background:useScreenshot', (_e, id, name) => setBackgroundFromFile(id, screenshotPath(getInstance(id).id, name)));

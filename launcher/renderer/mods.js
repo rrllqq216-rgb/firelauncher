@@ -2,7 +2,7 @@ const SAFE_WARNING = 'После отключения Safe Mode в катало�
 const BETA_WARNING = 'Для этого мода доступна только Beta-версия. Она может содержать ошибки и работать нестабильно. Вы действительно хотите продолжить?';
 const STATUS_NAMES = { approved: 'одобрен Modrinth', archived: 'в архиве', unlisted: 'скрыт из списка', rejected: 'отклонён', withheld: 'удержан модерацией', processing: 'на проверке' };
 
-const modsUi = { buildId: null, items: [], next: null, key: '', seq: 0, flow: 0, loading: false };
+const modsUi = { tab: 'catalog', buildId: null, items: [], next: null, key: '', seq: 0, flow: 0, loading: false };
 
 const compact = (n) => (n === null ? 'нет данных' : new Intl.NumberFormat('ru-RU', { notation: 'compact', maximumFractionDigits: 1 }).format(n));
 const shortDate = (d) => (d ? new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }) : 'нет данных');
@@ -61,6 +61,7 @@ function renderMods(force = false) {
   const build = modsBuild();
   modsUi.buildId = build.id;
   $('mods-build').innerHTML = state.builds.map((b) => `<option value="${esc(b.id)}" ${b.id === build.id ? 'selected' : ''}>${esc(b.name)}: ${esc(b.mcVersion)} ${loaderName(b)}</option>`).join('');
+  if (modsUi.tab === 'installed') return renderMyMods();
   const { safeMode, safeModeLevel } = state.settings;
   setToggle($('toggle-safe'), safeMode);
   selectIn($('safe-level'), 'level', safeModeLevel);
