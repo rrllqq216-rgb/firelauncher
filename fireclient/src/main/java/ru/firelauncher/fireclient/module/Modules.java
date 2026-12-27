@@ -10,6 +10,7 @@ import ru.firelauncher.fireclient.module.hud.PingHud;
 import ru.firelauncher.fireclient.module.misc.Performance;
 import ru.firelauncher.fireclient.module.render.Cape;
 import ru.firelauncher.fireclient.module.render.Fullbright;
+import ru.firelauncher.fireclient.module.render.SwingStyles;
 import ru.firelauncher.fireclient.module.render.Zoom;
 
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ public final class Modules {
 	public static CpsHud CPS;
 	public static KeystrokesHud KEYSTROKES;
 	public static ArmorHud ARMOR;
+	public static SwingStyles SWING;
 	public static Zoom ZOOM;
 	public static Fullbright FULLBRIGHT;
 	public static Cape CAPE;
@@ -39,6 +41,7 @@ public final class Modules {
 		CPS = reg(new CpsHud());
 		KEYSTROKES = reg(new KeystrokesHud());
 		ARMOR = reg(new ArmorHud());
+		SWING = reg(new SwingStyles());
 		ZOOM = reg(new Zoom());
 		FULLBRIGHT = reg(new Fullbright());
 		CAPE = reg(new Cape());

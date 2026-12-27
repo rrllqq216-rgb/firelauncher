@@ -29,6 +29,11 @@ public abstract class Module {
 		return setting;
 	}
 
+	/** Settings shown in the menu without expanding the module. */
+	public int pinnedSettings() {
+		return 0;
+	}
+
 	public boolean isEnabled() {
 		return enabled;
 	}

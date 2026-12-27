@@ -11,6 +11,7 @@ import ru.firelauncher.fireclient.module.Category;
 import ru.firelauncher.fireclient.module.Module;
 import ru.firelauncher.fireclient.module.Modules;
 import ru.firelauncher.fireclient.module.setting.BoolSetting;
+import ru.firelauncher.fireclient.module.setting.ChoiceSetting;
 import ru.firelauncher.fireclient.module.setting.Setting;
 import ru.firelauncher.fireclient.module.setting.SliderSetting;
 
@@ -32,7 +33,7 @@ public class ClickGuiScreen extends Screen {
 	private SliderSetting dragging;
 	private int dragX, dragW;
 
-	private record Row(Module module, Setting<?> setting, int y, int h) {}
+	private record Row(Module module, Setting<?> setting, boolean more, int y, int h) {}
 
 	public ClickGuiScreen() {
 		super(Component.literal("FireClient"));
@@ -49,15 +50,20 @@ public class ClickGuiScreen extends Screen {
 		List<Row> rows = new ArrayList<>();
 		int y = contentY() - (int) scroll;
 		for (Module m : Modules.byCategory(selected)) {
-			rows.add(new Row(m, null, y, MODULE_H));
+			rows.add(new Row(m, null, false, y, MODULE_H));
 			y += MODULE_H + 4;
-			if (expanded.contains(m.id)) {
-				for (Setting<?> s : m.settings) {
-					rows.add(new Row(m, s, y, SETTING_H));
-					y += SETTING_H + 2;
-				}
-				y += 4;
+			boolean open = expanded.contains(m.id);
+			int pinned = m.pinnedSettings();
+			int shown = open ? m.settings.size() : pinned;
+			for (Setting<?> s : m.settings.subList(0, shown)) {
+				rows.add(new Row(m, s, false, y, SETTING_H));
+				y += SETTING_H + 2;
 			}
+			if (pinned > 0 && m.settings.size() > pinned) {
+				rows.add(new Row(m, null, true, y, SETTING_H));
+				y += SETTING_H + 2;
+			}
+			if (shown > 0) y += 4;
 		}
 		return rows;
 	}
@@ -125,7 +131,8 @@ public class ClickGuiScreen extends Screen {
 		int cx = contentX(), cw = contentW();
 		g.enableScissor(cx, contentY(), cx + cw, contentY() + contentH());
 		for (Row row : rows()) {
-			if (row.setting == null) renderModuleRow(g, row, mx, my, cx, cw);
+			if (row.more) renderMoreRow(g, row, mx, my, cx, cw);
+			else if (row.setting == null) renderModuleRow(g, row, mx, my, cx, cw);
 			else renderSettingRow(g, row, mx, my, cx, cw);
 		}
 		g.disableScissor();
@@ -146,11 +153,39 @@ public class ClickGuiScreen extends Screen {
 		}
 	}
 
+	private void renderMoreRow(GuiGraphics g, Row row, int mx, int my, int cx, int cw) {
+		int x = cx + 14, w = cw - 20;
+		boolean hover = Theme.inside(mx, my, x, row.y, w, row.h);
+		g.fill(x, row.y, x + w, row.y + row.h, hover ? Theme.ROW_HOVER : 0xFF191416);
+		String text = expanded.contains(row.module.id) ? "Свернуть ▴" : "Остальные предметы ▾";
+		g.drawCenteredString(font, text, x + w / 2, row.y + 6, hover ? Theme.ACCENT_LIGHT : Theme.MUTED);
+	}
+
+	/** Left edges of the choice buttons, right aligned; the last element is the right edge. */
+	private int[] choiceEdges(ChoiceSetting<?> c, int right) {
+		int[] edges = new int[c.options().length + 1];
+		edges[edges.length - 1] = right;
+		for (int i = c.options().length - 1; i >= 0; i--) edges[i] = edges[i + 1] - font.width(c.label(i)) - 10;
+		return edges;
+	}
+
+	private <E extends Enum<E>> void renderChoice(GuiGraphics g, ChoiceSetting<E> c, int mx, int my, int right, int y) {
+		int[] edges = choiceEdges(c, right);
+		for (int i = 0; i < c.options().length; i++) {
+			boolean active = c.options()[i] == c.get();
+			boolean hover = Theme.inside(mx, my, edges[i], y + 3, edges[i + 1] - edges[i], 14);
+			Theme.rect(g, edges[i] + 1, y + 3, edges[i + 1] - 1, y + 17, active ? Theme.ACCENT_DARK : hover ? Theme.ROW_HOVER : Theme.ROW);
+			g.drawString(font, c.label(i), edges[i] + 5, y + 6, active || hover ? Theme.TEXT : Theme.MUTED, false);
+		}
+	}
+
 	private void renderSettingRow(GuiGraphics g, Row row, int mx, int my, int cx, int cw) {
 		int x = cx + 14, w = cw - 20;
 		g.fill(x, row.y, x + w, row.y + row.h, 0xFF191416);
 		g.drawString(font, row.setting.name, x + 8, row.y + 6, Theme.TEXT, false);
-		if (row.setting instanceof BoolSetting b) {
+		if (row.setting instanceof ChoiceSetting<?> c) {
+			renderChoice(g, c, mx, my, x + w - 3, row.y);
+		} else if (row.setting instanceof BoolSetting b) {
 			Theme.toggle(g, x + w - 26, row.y + 5, animate(b, b.get()));
 		} else if (row.setting instanceof SliderSetting s) {
 			int bx = x + w - 118, bw = 90;
@@ -183,8 +218,18 @@ public class ClickGuiScreen extends Screen {
 		int cx = contentX(), cw = contentW();
 		for (Row row : rows()) {
 			if (!Theme.inside(mx, my, cx, row.y, cw, row.h)) continue;
+			if (row.more) {
+				if (!expanded.remove(row.module.id)) expanded.add(row.module.id);
+				return true;
+			}
 			if (row.setting == null) return clickModule(row.module, mx, event.button(), cx, cw);
-			if (row.setting instanceof BoolSetting b) {
+			if (row.setting instanceof ChoiceSetting<?> c) {
+				int[] edges = choiceEdges(c, cx + 14 + cw - 20 - 3);
+				for (int i = 0; i < c.options().length; i++) {
+					if (mx >= edges[i] && mx < edges[i + 1]) c.select(i);
+				}
+				Config.save();
+			} else if (row.setting instanceof BoolSetting b) {
 				b.toggle();
 				Config.save();
 			} else if (row.setting instanceof SliderSetting s) {
