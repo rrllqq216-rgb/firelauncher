@@ -76,10 +76,10 @@ public class SwingStyles extends Module {
 		pose.translate(0, equip * 0.6f, 0);
 		pose.translate(direction * posX.get().floatValue() * 0.4f, posY.get().floatValue() * 0.3f, posZ.get().floatValue() * -0.5f);
 
-		pose.translate(direction * -0.3f * swing, -0.02f * swing, -0.12f * swing);
-		pose.mulPose(Axis.YP.rotationDegrees(direction * 45 * swing));
-		pose.mulPose(Axis.ZP.rotationDegrees(direction * 20 * swing));
-		pose.mulPose(Axis.XP.rotationDegrees(-30 * swing));
+		pose.translate(direction * -0.38f * swing, 0.24f * swing, -0.07f * swing);
+		pose.mulPose(Axis.YP.rotationDegrees(direction * 18 * swing));
+		pose.mulPose(Axis.ZP.rotationDegrees(direction * 25 * swing));
+		pose.mulPose(Axis.XP.rotationDegrees(-8 * swing));
 
 		// The classic sideways sword pose.
 		pose.translate(direction * -0.14f, 0.08f, 0.14f);
