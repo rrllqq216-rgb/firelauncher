@@ -43,6 +43,8 @@ def remapGametestJar = tasks.register("remapGametestJar", net.fabricmc.loom.task
 tasks.register("runProductionClientGameTest", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	mods.from(remapGametestJar)
 	jvmArgs.add("-Dfabric.client.gametest")
+	// Without this the world never finishes loading on CI runners (1.21.9+).
+	jvmArgs.add("-Dfabric.client.gametest.disableNetworkSynchronizer=true")
 	useXVFB = true
 }
 
