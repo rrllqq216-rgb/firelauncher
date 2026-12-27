@@ -78,9 +78,11 @@ public class SwingStyles extends Module {
 				pose.mulPose(Axis.XP.rotationDegrees(-20 * fast));
 			}
 			case FORWARD -> {
-				pose.translate(direction * -0.42f * swing, 0.2f * swing, -0.5f * swing);
-				pose.mulPose(Axis.YP.rotationDegrees(direction * 10 * swing));
-				pose.mulPose(Axis.XP.rotationDegrees(-75 * swing));
+				// The blade levels out quickly, then lunges away from the camera and back.
+				float aim = Math.min(1, Math.min(progress * 5, (1 - progress) * 3));
+				pose.translate(direction * -0.5f * aim, 0.24f * aim, -0.95f * swing);
+				pose.mulPose(Axis.YP.rotationDegrees(direction * 12 * aim));
+				pose.mulPose(Axis.XP.rotationDegrees(-80 * aim));
 			}
 			case SPIN -> {
 				float turn = progress * progress * (3 - 2 * progress);
