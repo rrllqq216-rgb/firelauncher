@@ -314,7 +314,7 @@ ipcMain.handle('game:launch', async (_e, instanceId) => {
       onJava: useFastGpu,
       account,
       fireclientEnabled: instance.fireclient,
-      fireclientJar: path.join(__dirname, 'resources', 'fireclient-0.2.0.jar'),
+      fireclientJar: path.join(__dirname, 'resources', 'fireclient-0.3.0.jar'),
       onLine: (line) => send('console:line', line),
       onProgress: (p) => send('launch:progress', p),
       onClose: (code) => {
