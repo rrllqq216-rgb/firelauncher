@@ -8,6 +8,13 @@
 | Каталог модов (Modrinth) | Реализован, предварительная сборка 0.3.0-beta.1. Ожидает проверки владельцем |
 | Автообновление | Готово в стабильной версии 0.4.0 |
 
+## 0.6.1, переделана анимация «Боком», стабильная (2026-12-27)
+
+- EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.6.1/FireLauncher-Setup-0.6.1.exe
+- ZIP: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.6.1/FireLauncher-0.6.1-source.zip
+
+Проверено в настоящей игре на GitHub: боковое положение в покое, удар в сторону, ползунки, скорость, остальные режимы. На Windows: установка и обновление. Ждём оценку владельца, затем функция №1.
+
 ## 0.6.0, FireClient: анимации удара (№14), стабильная (2026-12-27)
 
 - EXE: https://github.com/rrllqq216-rgb/firelauncher/releases/download/v0.6.0/FireLauncher-Setup-0.6.0.exe
